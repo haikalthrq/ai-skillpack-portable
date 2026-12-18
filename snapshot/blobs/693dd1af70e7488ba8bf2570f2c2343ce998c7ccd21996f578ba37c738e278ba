@@ -1,0 +1,41 @@
+{
+  "ecc-memory-vault": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node \"__PORTABLE_HOME__/.gemini/config/hooks/ecc-vault-hook.mjs\" session-start",
+        "timeout": 20
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node \"__PORTABLE_HOME__/.gemini/config/hooks/ecc-vault-hook.mjs\" stop",
+        "timeout": 20
+      }
+    ]
+  },
+  "context-mode": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node \"__PORTABLE_HOME__/.gemini/config/hooks/context-mode-hook.mjs\" session-start",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "run_command|read_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"__PORTABLE_HOME__/.gemini/config/hooks/context-mode-hook.mjs\" pre-tool-use",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

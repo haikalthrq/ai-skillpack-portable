@@ -201,15 +201,23 @@ class AntigravityTests(unittest.TestCase):
         self.assertFalse(res['ok'])
         self.assertTrue(any('.gemini/config/hooks.json' in e for e in res['errors']))
 
-    def test_published_snapshot_has_50_antigravity_skills_and_hooks(self):
+    def test_published_snapshot_has_54_antigravity_skills_and_hooks(self):
         repo_root = Path(__file__).resolve().parents[1]
         manifest, data = load_snapshot(repo_root)
         agy = manifest['antigravity']
-        self.assertEqual(agy['expected_skills'], 50)
-        for p in ('ponytail', 'ponytail-audit', 'ponytail-debt', 'ponytail-gain', 'ponytail-help', 'ponytail-review'):
+        self.assertEqual(manifest['active_core_skills'], 44)
+        self.assertEqual(agy['expected_skills'], 54)
+        self.assertEqual(agy['categories']['core'], 44)
+        self.assertEqual(agy['categories']['optimization'], ['filesystem-context'])
+        self.assertEqual(agy['categories']['plugin_context_mode'], ['ctx-doctor', 'ctx-stats', 'ctx-upgrade'])
+        for p in ('ponytail', 'ponytail-audit', 'ponytail-debt', 'ponytail-gain', 'ponytail-help', 'ponytail-review',
+                  'filesystem-context', 'ctx-doctor', 'ctx-stats', 'ctx-upgrade'):
             self.assertIn(p, agy['skills'])
         for cfg in ('.gemini/GEMINI.md', '.gemini/config/hooks.json', '.gemini/config/hooks/ecc-vault-hook.mjs',
-                    '.gemini/config/portable.mcp_config.json', '.claude/hooks/ecc-vault-hook.mjs', '.claude/portable.hooks.json'):
+                    '.gemini/config/hooks/context-mode-hook.mjs', '.gemini/config/portable.mcp_config.json',
+                    '.local/share/context-mode-portable/node24-run.mjs',
+                    '.local/share/context-mode-portable/antigravity-mcp.mjs',
+                    '.claude/hooks/ecc-vault-hook.mjs', '.claude/portable.hooks.json'):
             self.assertIn(cfg, data)
 
 

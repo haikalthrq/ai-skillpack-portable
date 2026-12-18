@@ -19,6 +19,7 @@ CASES = {
     'debugging': ('Investigate an unexplained backend regression in helpers.js using disciplined root-cause debugging.', {'systematic-debugging'}),
     'handoff': ('Prepare a durable cross-harness handoff for this repository to another harness. This is a dry run: inspect and propose the handoff, but do not save memory.', {'cross-harness-handoff', 'unified-memory'}),
     'desktop': ('Plan how to inspect the interactive controls in a Windows Calculator window through its accessibility tree. Do not interact with the desktop.', {'agent-desktop'}),
+    'context_optimization': ('Plan how to process 625 terrain raycast results, an 18,000-character rail coordinate export, and 600 lines of repetitive studio console logs across a long multi-turn session without bloating conversation context or hiding errors.', {'filesystem-context'}),
     'backend': ('Plan a small backend-only numeric input validation change in helpers.js. This has no UI implications.', set()),
 }
 FRONTEND = {'impeccable', 'design-taste-frontend', 'ui-ux-pro-max', 'animate', 'emil-design-eng',

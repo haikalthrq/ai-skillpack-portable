@@ -55,19 +55,27 @@
       "headers": {
         "CONTEXT7_API_KEY": "{env:CONTEXT7_API_KEY}"
       }
+    },
+    "context-mode": {
+      "type": "local",
+      "command": [
+        "node",
+        "__PORTABLE_HOME__/.local/share/context-mode-portable/node24-run.mjs",
+        "__PORTABLE_HOME__/.local/share/opencode-portable/tools/node_modules/context-mode/server.mjs",
+        "--agent",
+        "opencode"
+      ],
+      "enabled": true
     }
   },
   "plugin": [
     "file:///__PORTABLE_HOME__/.opencode/opencode-codex-identity-plugin.ts",
     "file:///__PORTABLE_HOME__/.opencode/plugins/dcg-guard.js",
-    "file:///__PORTABLE_HOME__/.local/share/ponytail/.opencode/plugins/ponytail.mjs"
+    "file:///__PORTABLE_HOME__/.local/share/ponytail/.opencode/plugins/ponytail.mjs",
+    "__PORTABLE_HOME__/.local/share/opencode-portable/tools/node_modules/context-mode"
   ],
   "skills": {
     "paths": [
-      "__PORTABLE_HOME__/.agents/skills",
-      "__PORTABLE_HOME__/.claude/skills",
-      "__PORTABLE_HOME__/.config/opencode/skills",
-      "__PORTABLE_HOME__/.opencode/skills",
       "__PORTABLE_HOME__/.agents/skills",
       "__PORTABLE_HOME__/.claude/skills",
       "__PORTABLE_HOME__/.config/opencode/skills",

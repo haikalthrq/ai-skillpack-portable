@@ -1,9 +1,9 @@
 {
   "schema": "opencode-portable/v1",
-  "created_utc": "2026-12-03T07:10:32.627332+00:00",
+  "created_utc": "2026-12-18T16:12:59.736191+00:00",
   "source_platform": "posix",
   "opencode_version": "1.19.6",
-  "expected_discovery_count": 51,
+  "expected_discovery_count": 55,
   "skills": [
     {
       "name": "agent-browser",
@@ -74,6 +74,33 @@
       ]
     },
     {
+      "name": "ctx-doctor",
+      "description": "Check that context-mode is installed and working, as a table.",
+      "builtin": false,
+      "definition_candidates": [
+        ".config/opencode/skills/ctx-doctor/SKILL.md",
+        ".gemini/config/skills/ctx-doctor/SKILL.md"
+      ]
+    },
+    {
+      "name": "ctx-stats",
+      "description": "Show how much context context-mode saved, as a detailed report.",
+      "builtin": false,
+      "definition_candidates": [
+        ".config/opencode/skills/ctx-stats/SKILL.md",
+        ".gemini/config/skills/ctx-stats/SKILL.md"
+      ]
+    },
+    {
+      "name": "ctx-upgrade",
+      "description": "Update context-mode to the latest release.",
+      "builtin": false,
+      "definition_candidates": [
+        ".config/opencode/skills/ctx-upgrade/SKILL.md",
+        ".gemini/config/skills/ctx-upgrade/SKILL.md"
+      ]
+    },
+    {
       "name": "customize-opencode",
       "description": "Use ONLY when the user is editing or creating opencode's own configuration: opencode.json, opencode.jsonc, files under .opencode/, or files under ~/.config/opencode/. Also use when creating or fixing opencode agents, subagents, skills, plugins, MCP servers, or permission rules. Do not use for the user's own application code, or for any project that is not configuring opencode itself.",
       "builtin": true,
@@ -126,6 +153,16 @@
       "definition_candidates": [
         ".agents/skills/emil-design-eng/SKILL.md",
         ".gemini/config/skills/emil-design-eng/SKILL.md"
+      ]
+    },
+    {
+      "name": "filesystem-context",
+      "description": "This skill should be used when agent work needs file-backed context: durable scratchpads, tool-output offloading, just-in-time discovery, cross-agent handoff files, filesystem memory, or cleanup policies for context stored outside the prompt.",
+      "builtin": false,
+      "definition_candidates": [
+        ".agents/skills/filesystem-context/SKILL.md",
+        ".claude/skills/filesystem-context/SKILL.md",
+        ".gemini/config/skills/filesystem-context/SKILL.md"
       ]
     },
     {
@@ -1058,6 +1095,36 @@
       "alias": false
     },
     {
+      "name": "filesystem-context",
+      "path": ".agents/skills/filesystem-context/SKILL.md",
+      "canonical": ".agents/skills/filesystem-context/SKILL.md",
+      "alias": false
+    },
+    {
+      "name": "filesystem-context",
+      "path": ".claude/skills/filesystem-context/SKILL.md",
+      "canonical": ".agents/skills/filesystem-context/SKILL.md",
+      "alias": true
+    },
+    {
+      "name": "ctx-doctor",
+      "path": ".config/opencode/skills/ctx-doctor/SKILL.md",
+      "canonical": ".config/opencode/skills/ctx-doctor/SKILL.md",
+      "alias": false
+    },
+    {
+      "name": "ctx-stats",
+      "path": ".config/opencode/skills/ctx-stats/SKILL.md",
+      "canonical": ".config/opencode/skills/ctx-stats/SKILL.md",
+      "alias": false
+    },
+    {
+      "name": "ctx-upgrade",
+      "path": ".config/opencode/skills/ctx-upgrade/SKILL.md",
+      "canonical": ".config/opencode/skills/ctx-upgrade/SKILL.md",
+      "alias": false
+    },
+    {
       "name": "agent-browser",
       "path": ".gemini/config/skills/agent-browser/SKILL.md",
       "canonical": ".gemini/config/skills/agent-browser/SKILL.md",
@@ -1100,6 +1167,24 @@
       "alias": false
     },
     {
+      "name": "ctx-doctor",
+      "path": ".gemini/config/skills/ctx-doctor/SKILL.md",
+      "canonical": ".gemini/config/skills/ctx-doctor/SKILL.md",
+      "alias": false
+    },
+    {
+      "name": "ctx-stats",
+      "path": ".gemini/config/skills/ctx-stats/SKILL.md",
+      "canonical": ".gemini/config/skills/ctx-stats/SKILL.md",
+      "alias": false
+    },
+    {
+      "name": "ctx-upgrade",
+      "path": ".gemini/config/skills/ctx-upgrade/SKILL.md",
+      "canonical": ".gemini/config/skills/ctx-upgrade/SKILL.md",
+      "alias": false
+    },
+    {
       "name": "design-taste-frontend",
       "path": ".gemini/config/skills/design-taste-frontend/SKILL.md",
       "canonical": ".gemini/config/skills/design-taste-frontend/SKILL.md",
@@ -1127,6 +1212,12 @@
       "name": "emil-design-eng",
       "path": ".gemini/config/skills/emil-design-eng/SKILL.md",
       "canonical": ".gemini/config/skills/emil-design-eng/SKILL.md",
+      "alias": false
+    },
+    {
+      "name": "filesystem-context",
+      "path": ".gemini/config/skills/filesystem-context/SKILL.md",
+      "canonical": ".gemini/config/skills/filesystem-context/SKILL.md",
       "alias": false
     },
     {
@@ -1385,6 +1476,11 @@
       "source_kind": "symlink"
     },
     {
+      "path": ".claude/skills/filesystem-context",
+      "target": ".agents/skills/filesystem-context",
+      "source_kind": "symlink"
+    },
+    {
       "path": ".claude/skills/find-skills",
       "target": ".agents/skills/find-skills",
       "source_kind": "symlink"
@@ -1564,12 +1660,14 @@
     },
     {
       "path": ".agents/AGENTS.md",
-      "blob": "15073f62a3292eaa2bf89896c3e53ba2d8f8b70a921cf740ff383745d5567351",
-      "sha256": "15073f62a3292eaa2bf89896c3e53ba2d8f8b70a921cf740ff383745d5567351",
-      "source_sha256": "15073f62a3292eaa2bf89896c3e53ba2d8f8b70a921cf740ff383745d5567351",
-      "bytes": 1190,
+      "blob": "5c347d10a6d2d50f949ec6258c4bd89ef862cf5b13785648e46f383c203d901c",
+      "sha256": "5c347d10a6d2d50f949ec6258c4bd89ef862cf5b13785648e46f383c203d901c",
+      "source_sha256": "5c347d10a6d2d50f949ec6258c4bd89ef862cf5b13785648e46f383c203d901c",
+      "bytes": 2273,
       "executable": false,
-      "transforms": []
+      "transforms": [
+        "context-optimization-routing"
+      ]
     },
     {
       "path": ".agents/skills/agent-browser/SKILL.md",
@@ -1740,6 +1838,42 @@
       "source_sha256": "cdbfe467e6c9a4940c3a19e795cecf1ba659378d7412e06c245c6ae49da47da6",
       "bytes": 28257,
       "executable": false,
+      "transforms": []
+    },
+    {
+      "path": ".agents/skills/filesystem-context/LICENSE",
+      "blob": "b2ecf4e5067cfd29b14a71981286b4305b646d2fb21a62641cc70eaaacd19892",
+      "sha256": "b2ecf4e5067cfd29b14a71981286b4305b646d2fb21a62641cc70eaaacd19892",
+      "source_sha256": "b2ecf4e5067cfd29b14a71981286b4305b646d2fb21a62641cc70eaaacd19892",
+      "bytes": 1125,
+      "executable": false,
+      "transforms": []
+    },
+    {
+      "path": ".agents/skills/filesystem-context/SKILL.md",
+      "blob": "b387781f950f675c30a28f407f53c83f9b8a5df632ff22508d4976e68bc0c297",
+      "sha256": "b387781f950f675c30a28f407f53c83f9b8a5df632ff22508d4976e68bc0c297",
+      "source_sha256": "b387781f950f675c30a28f407f53c83f9b8a5df632ff22508d4976e68bc0c297",
+      "bytes": 16436,
+      "executable": false,
+      "transforms": []
+    },
+    {
+      "path": ".agents/skills/filesystem-context/references/implementation-patterns.md",
+      "blob": "10d14a84ac0183dacbf840d394da09c03a932178bc4a18a5a98fb659b018ed05",
+      "sha256": "10d14a84ac0183dacbf840d394da09c03a932178bc4a18a5a98fb659b018ed05",
+      "source_sha256": "10d14a84ac0183dacbf840d394da09c03a932178bc4a18a5a98fb659b018ed05",
+      "bytes": 18777,
+      "executable": false,
+      "transforms": []
+    },
+    {
+      "path": ".agents/skills/filesystem-context/scripts/filesystem_context.py",
+      "blob": "ff132b53b14536b27d8f18e0d6a0b66addaa10685abb448ed7ed0253692fabdb",
+      "sha256": "ff132b53b14536b27d8f18e0d6a0b66addaa10685abb448ed7ed0253692fabdb",
+      "source_sha256": "ff132b53b14536b27d8f18e0d6a0b66addaa10685abb448ed7ed0253692fabdb",
+      "bytes": 15511,
+      "executable": true,
       "transforms": []
     },
     {
@@ -2968,12 +3102,14 @@
     },
     {
       "path": ".claude/CLAUDE.md",
-      "blob": "95f06c20248632b81bed10a5a6c989832418cee6ad84824e53f82232ce988911",
-      "sha256": "95f06c20248632b81bed10a5a6c989832418cee6ad84824e53f82232ce988911",
-      "source_sha256": "95f06c20248632b81bed10a5a6c989832418cee6ad84824e53f82232ce988911",
-      "bytes": 5746,
+      "blob": "e4a94a16c1c8abf56d857aa8be3ffa5124b4086a38d3ddbe12dae28867688a26",
+      "sha256": "e4a94a16c1c8abf56d857aa8be3ffa5124b4086a38d3ddbe12dae28867688a26",
+      "source_sha256": "e4a94a16c1c8abf56d857aa8be3ffa5124b4086a38d3ddbe12dae28867688a26",
+      "bytes": 6840,
       "executable": false,
-      "transforms": []
+      "transforms": [
+        "context-optimization-routing"
+      ]
     },
     {
       "path": ".claude/hooks/ecc-vault-hook.mjs",
@@ -3924,19 +4060,21 @@
     },
     {
       "path": ".codex/AGENTS.md",
-      "blob": "37f4efff33d3d4a769028c985a8054e1bcc38492246752dd6f3ce91156983a6d",
-      "sha256": "37f4efff33d3d4a769028c985a8054e1bcc38492246752dd6f3ce91156983a6d",
-      "source_sha256": "37f4efff33d3d4a769028c985a8054e1bcc38492246752dd6f3ce91156983a6d",
-      "bytes": 1594,
+      "blob": "4c3f453de6e754d84e3f3ebf3c82c394a90e56e48bd836b198adb2b0bee36539",
+      "sha256": "4c3f453de6e754d84e3f3ebf3c82c394a90e56e48bd836b198adb2b0bee36539",
+      "source_sha256": "4c3f453de6e754d84e3f3ebf3c82c394a90e56e48bd836b198adb2b0bee36539",
+      "bytes": 2677,
       "executable": false,
-      "transforms": []
+      "transforms": [
+        "context-optimization-routing"
+      ]
     },
     {
       "path": ".codex/portable.config.toml",
-      "blob": "389ad0611ec4bb18301001cab5ecc1367adb0693b856413a7af3c8475d9a6d53",
-      "sha256": "389ad0611ec4bb18301001cab5ecc1367adb0693b856413a7af3c8475d9a6d53",
-      "source_sha256": "997bf0883a1b56f5b9ae5ad9d579d53b68d7b25e3d32f0310c424bd3d05dfa33",
-      "bytes": 761,
+      "blob": "ed67fc87c345a6ef45d7236776c50116643b953fb5a1f4568ae2f2d7a25c1de6",
+      "sha256": "ed67fc87c345a6ef45d7236776c50116643b953fb5a1f4568ae2f2d7a25c1de6",
+      "source_sha256": "ed67fc87c345a6ef45d7236776c50116643b953fb5a1f4568ae2f2d7a25c1de6",
+      "bytes": 958,
       "executable": false,
       "transforms": [
         "codex-portable-profile",
@@ -3957,12 +4095,14 @@
     },
     {
       "path": ".config/opencode/AGENTS.md",
-      "blob": "b6b8cf8e309efc902852edcb43a7c70d50b387283d9c319fb55e7fd55253d72a",
-      "sha256": "b6b8cf8e309efc902852edcb43a7c70d50b387283d9c319fb55e7fd55253d72a",
-      "source_sha256": "b6b8cf8e309efc902852edcb43a7c70d50b387283d9c319fb55e7fd55253d72a",
-      "bytes": 7910,
+      "blob": "0f0fe0ba68ff890891fde787da7b3f8d94ae4a7e8fec0dc4060bcbd4e19facef",
+      "sha256": "0f0fe0ba68ff890891fde787da7b3f8d94ae4a7e8fec0dc4060bcbd4e19facef",
+      "source_sha256": "0f0fe0ba68ff890891fde787da7b3f8d94ae4a7e8fec0dc4060bcbd4e19facef",
+      "bytes": 8994,
       "executable": false,
-      "transforms": []
+      "transforms": [
+        "context-optimization-routing"
+      ]
     },
     {
       "path": ".config/opencode/commands/code-review.md",
@@ -4074,14 +4214,13 @@
     },
     {
       "path": ".config/opencode/opencode.jsonc",
-      "blob": "db9882ad27aa80e18e5bdb58668c610837c8f4f4427935d4c590d68ba9c72fc7",
-      "sha256": "db9882ad27aa80e18e5bdb58668c610837c8f4f4427935d4c590d68ba9c72fc7",
-      "source_sha256": "fc99383284cd8b809c3d33ccc9fea4fd70ec800349538affbe107a65cc89c12f",
-      "bytes": 1916,
+      "blob": "25ca9f9c71412233269dda0161f46b9ea649b3fe9c9389d4ceb075b4dda8a337",
+      "sha256": "25ca9f9c71412233269dda0161f46b9ea649b3fe9c9389d4ceb075b4dda8a337",
+      "source_sha256": "25ca9f9c71412233269dda0161f46b9ea649b3fe9c9389d4ceb075b4dda8a337",
+      "bytes": 2163,
       "executable": false,
       "transforms": [
         "explicit-global-discovery",
-        "home-rebase",
         "merged-native-plugins",
         "portable-mcp-command",
         "sanitized-config"
@@ -4122,6 +4261,24 @@
       "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
       "source_sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
       "bytes": 1068,
+      "executable": false,
+      "transforms": []
+    },
+    {
+      "path": ".config/opencode/skill-source-licenses/context-mode-LICENSE",
+      "blob": "92f11a867c41c9e575ccb978ff205ae2011c244a14aa3c576e914e537105caa0",
+      "sha256": "92f11a867c41c9e575ccb978ff205ae2011c244a14aa3c576e914e537105caa0",
+      "source_sha256": "92f11a867c41c9e575ccb978ff205ae2011c244a14aa3c576e914e537105caa0",
+      "bytes": 3840,
+      "executable": false,
+      "transforms": []
+    },
+    {
+      "path": ".config/opencode/skill-source-licenses/filesystem-context-LICENSE",
+      "blob": "b2ecf4e5067cfd29b14a71981286b4305b646d2fb21a62641cc70eaaacd19892",
+      "sha256": "b2ecf4e5067cfd29b14a71981286b4305b646d2fb21a62641cc70eaaacd19892",
+      "source_sha256": "b2ecf4e5067cfd29b14a71981286b4305b646d2fb21a62641cc70eaaacd19892",
+      "bytes": 1125,
       "executable": false,
       "transforms": []
     },
@@ -4167,6 +4324,33 @@
       "sha256": "3f72329747a916ac8ab2b4004490c79e1be6774a8a83e5b258d6ddc7e866abfe",
       "source_sha256": "3f72329747a916ac8ab2b4004490c79e1be6774a8a83e5b258d6ddc7e866abfe",
       "bytes": 103,
+      "executable": false,
+      "transforms": []
+    },
+    {
+      "path": ".config/opencode/skills/ctx-doctor/SKILL.md",
+      "blob": "8712881622c9905aa4836af50d903042d34a91506264e459bc7839331f6f0192",
+      "sha256": "8712881622c9905aa4836af50d903042d34a91506264e459bc7839331f6f0192",
+      "source_sha256": "8712881622c9905aa4836af50d903042d34a91506264e459bc7839331f6f0192",
+      "bytes": 250,
+      "executable": false,
+      "transforms": []
+    },
+    {
+      "path": ".config/opencode/skills/ctx-stats/SKILL.md",
+      "blob": "4ff03de9581acbb827266eb9461aa34c8da5c3d01d51a3738064e582bf466a79",
+      "sha256": "4ff03de9581acbb827266eb9461aa34c8da5c3d01d51a3738064e582bf466a79",
+      "source_sha256": "4ff03de9581acbb827266eb9461aa34c8da5c3d01d51a3738064e582bf466a79",
+      "bytes": 322,
+      "executable": false,
+      "transforms": []
+    },
+    {
+      "path": ".config/opencode/skills/ctx-upgrade/SKILL.md",
+      "blob": "db6f9c006bc864a7271f1eeffb1e316ebb537a3414f1c22f8b9de0a896e8e3c5",
+      "sha256": "db6f9c006bc864a7271f1eeffb1e316ebb537a3414f1c22f8b9de0a896e8e3c5",
+      "source_sha256": "db6f9c006bc864a7271f1eeffb1e316ebb537a3414f1c22f8b9de0a896e8e3c5",
+      "bytes": 260,
       "executable": false,
       "transforms": []
     },
@@ -4613,23 +4797,35 @@
     },
     {
       "path": ".gemini/GEMINI.md",
-      "blob": "a9961fcc42804caabfabcbbdaefecfbba7fe1deb4693dcaf77120d3a24dc1ec2",
-      "sha256": "a9961fcc42804caabfabcbbdaefecfbba7fe1deb4693dcaf77120d3a24dc1ec2",
-      "source_sha256": "a9961fcc42804caabfabcbbdaefecfbba7fe1deb4693dcaf77120d3a24dc1ec2",
-      "bytes": 1474,
+      "blob": "bd9a16d829735a3a96be9e0a2f23cd149723159a5bd15a58c12c869e340c8ab7",
+      "sha256": "bd9a16d829735a3a96be9e0a2f23cd149723159a5bd15a58c12c869e340c8ab7",
+      "source_sha256": "bd9a16d829735a3a96be9e0a2f23cd149723159a5bd15a58c12c869e340c8ab7",
+      "bytes": 2557,
       "executable": false,
-      "transforms": []
+      "transforms": [
+        "context-optimization-routing"
+      ]
     },
     {
       "path": ".gemini/config/hooks.json",
-      "blob": "52ebfa8f55ab255fc0b364b2d275d72da835994bbf7ed405a1b749906ad3187a",
-      "sha256": "52ebfa8f55ab255fc0b364b2d275d72da835994bbf7ed405a1b749906ad3187a",
-      "source_sha256": "112f01005d647014b6e8179e3f880957d6747b219ab5779ff618dd794b4b5d75",
-      "bytes": 429,
+      "blob": "693dd1af70e7488ba8bf2570f2c2343ce998c7ccd21996f578ba37c738e278ba",
+      "sha256": "693dd1af70e7488ba8bf2570f2c2343ce998c7ccd21996f578ba37c738e278ba",
+      "source_sha256": "693dd1af70e7488ba8bf2570f2c2343ce998c7ccd21996f578ba37c738e278ba",
+      "bytes": 980,
       "executable": false,
       "transforms": [
+        "context-mode-hook",
         "home-rebase"
       ]
+    },
+    {
+      "path": ".gemini/config/hooks/context-mode-hook.mjs",
+      "blob": "1c820dd0d50a4ff5e0d19dd1c1893a68a352259f76b5527d555ca10149e88b8f",
+      "sha256": "1c820dd0d50a4ff5e0d19dd1c1893a68a352259f76b5527d555ca10149e88b8f",
+      "source_sha256": "1c820dd0d50a4ff5e0d19dd1c1893a68a352259f76b5527d555ca10149e88b8f",
+      "bytes": 5095,
+      "executable": true,
+      "transforms": []
     },
     {
       "path": ".gemini/config/hooks/ecc-vault-hook.mjs",
@@ -4642,10 +4838,10 @@
     },
     {
       "path": ".gemini/config/portable.mcp_config.json",
-      "blob": "f901b89b0df020b5df3b3a5ba236d875bbdf1261d5a3f583f5776e493c2cb992",
-      "sha256": "f901b89b0df020b5df3b3a5ba236d875bbdf1261d5a3f583f5776e493c2cb992",
-      "source_sha256": "bdc8c27e8289292c5cac8906f535c455239637f29c129a9081b5b91e54c0b4fb",
-      "bytes": 677,
+      "blob": "72d19821534b38d8e1651028a7e3463300a541002a5786b63fc6fee5ed5f4e5d",
+      "sha256": "72d19821534b38d8e1651028a7e3463300a541002a5786b63fc6fee5ed5f4e5d",
+      "source_sha256": "72d19821534b38d8e1651028a7e3463300a541002a5786b63fc6fee5ed5f4e5d",
+      "bytes": 838,
       "executable": false,
       "transforms": [
         "portable-mcp-command",
@@ -4797,6 +4993,39 @@
       "transforms": []
     },
     {
+      "path": ".gemini/config/skills/ctx-doctor/SKILL.md",
+      "blob": "8712881622c9905aa4836af50d903042d34a91506264e459bc7839331f6f0192",
+      "sha256": "8712881622c9905aa4836af50d903042d34a91506264e459bc7839331f6f0192",
+      "source_sha256": "8712881622c9905aa4836af50d903042d34a91506264e459bc7839331f6f0192",
+      "bytes": 250,
+      "executable": false,
+      "transforms": [
+        "antigravity-physical-copy"
+      ]
+    },
+    {
+      "path": ".gemini/config/skills/ctx-stats/SKILL.md",
+      "blob": "4ff03de9581acbb827266eb9461aa34c8da5c3d01d51a3738064e582bf466a79",
+      "sha256": "4ff03de9581acbb827266eb9461aa34c8da5c3d01d51a3738064e582bf466a79",
+      "source_sha256": "4ff03de9581acbb827266eb9461aa34c8da5c3d01d51a3738064e582bf466a79",
+      "bytes": 322,
+      "executable": false,
+      "transforms": [
+        "antigravity-physical-copy"
+      ]
+    },
+    {
+      "path": ".gemini/config/skills/ctx-upgrade/SKILL.md",
+      "blob": "db6f9c006bc864a7271f1eeffb1e316ebb537a3414f1c22f8b9de0a896e8e3c5",
+      "sha256": "db6f9c006bc864a7271f1eeffb1e316ebb537a3414f1c22f8b9de0a896e8e3c5",
+      "source_sha256": "db6f9c006bc864a7271f1eeffb1e316ebb537a3414f1c22f8b9de0a896e8e3c5",
+      "bytes": 260,
+      "executable": false,
+      "transforms": [
+        "antigravity-physical-copy"
+      ]
+    },
+    {
       "path": ".gemini/config/skills/design-taste-frontend-v1/SKILL.md",
       "blob": "381bce3c03b4fb6af4ac72b85b8f4719ee2de8a4a0ac2e5546e7be4437a31e33",
       "sha256": "381bce3c03b4fb6af4ac72b85b8f4719ee2de8a4a0ac2e5546e7be4437a31e33",
@@ -4894,6 +5123,50 @@
       "bytes": 28257,
       "executable": false,
       "transforms": []
+    },
+    {
+      "path": ".gemini/config/skills/filesystem-context/LICENSE",
+      "blob": "b2ecf4e5067cfd29b14a71981286b4305b646d2fb21a62641cc70eaaacd19892",
+      "sha256": "b2ecf4e5067cfd29b14a71981286b4305b646d2fb21a62641cc70eaaacd19892",
+      "source_sha256": "b2ecf4e5067cfd29b14a71981286b4305b646d2fb21a62641cc70eaaacd19892",
+      "bytes": 1125,
+      "executable": false,
+      "transforms": [
+        "antigravity-physical-copy"
+      ]
+    },
+    {
+      "path": ".gemini/config/skills/filesystem-context/SKILL.md",
+      "blob": "b387781f950f675c30a28f407f53c83f9b8a5df632ff22508d4976e68bc0c297",
+      "sha256": "b387781f950f675c30a28f407f53c83f9b8a5df632ff22508d4976e68bc0c297",
+      "source_sha256": "b387781f950f675c30a28f407f53c83f9b8a5df632ff22508d4976e68bc0c297",
+      "bytes": 16436,
+      "executable": false,
+      "transforms": [
+        "antigravity-physical-copy"
+      ]
+    },
+    {
+      "path": ".gemini/config/skills/filesystem-context/references/implementation-patterns.md",
+      "blob": "10d14a84ac0183dacbf840d394da09c03a932178bc4a18a5a98fb659b018ed05",
+      "sha256": "10d14a84ac0183dacbf840d394da09c03a932178bc4a18a5a98fb659b018ed05",
+      "source_sha256": "10d14a84ac0183dacbf840d394da09c03a932178bc4a18a5a98fb659b018ed05",
+      "bytes": 18777,
+      "executable": false,
+      "transforms": [
+        "antigravity-physical-copy"
+      ]
+    },
+    {
+      "path": ".gemini/config/skills/filesystem-context/scripts/filesystem_context.py",
+      "blob": "ff132b53b14536b27d8f18e0d6a0b66addaa10685abb448ed7ed0253692fabdb",
+      "sha256": "ff132b53b14536b27d8f18e0d6a0b66addaa10685abb448ed7ed0253692fabdb",
+      "source_sha256": "ff132b53b14536b27d8f18e0d6a0b66addaa10685abb448ed7ed0253692fabdb",
+      "bytes": 15511,
+      "executable": true,
+      "transforms": [
+        "antigravity-physical-copy"
+      ]
     },
     {
       "path": ".gemini/config/skills/find-docs/SKILL.md",
@@ -7361,6 +7634,24 @@
       "source_sha256": "7a026c20d00e053a454320a9c2d57aa3749ff9f156c6c8a7419d2989dd0409fc",
       "bytes": 140,
       "executable": false,
+      "transforms": []
+    },
+    {
+      "path": ".local/share/context-mode-portable/antigravity-mcp.mjs",
+      "blob": "7d8272bf4a8ee3b50afe16b3891cabe35bb7e06761c0fda263ace3d97e135655",
+      "sha256": "7d8272bf4a8ee3b50afe16b3891cabe35bb7e06761c0fda263ace3d97e135655",
+      "source_sha256": "7d8272bf4a8ee3b50afe16b3891cabe35bb7e06761c0fda263ace3d97e135655",
+      "bytes": 3820,
+      "executable": true,
+      "transforms": []
+    },
+    {
+      "path": ".local/share/context-mode-portable/node24-run.mjs",
+      "blob": "cb6289898c914d69484a076a04891f488ccc13f08a2dc1ff85ad08e3595ee660",
+      "sha256": "cb6289898c914d69484a076a04891f488ccc13f08a2dc1ff85ad08e3595ee660",
+      "source_sha256": "cb6289898c914d69484a076a04891f488ccc13f08a2dc1ff85ad08e3595ee660",
+      "bytes": 1784,
+      "executable": true,
       "transforms": []
     },
     {
@@ -14146,7 +14437,8 @@
       "agent-browser": "0.45.0",
       "agent-desktop": "1.4.0",
       "ui-ux-pro-max-cli": "2.15.0",
-      "ecc-universal": "2.2.3"
+      "ecc-universal": "2.2.3",
+      "context-mode": "2.2.21"
     },
     "vendored_ecc_dependencies": {
       "ajv": "8.20.0",
@@ -14162,17 +14454,38 @@
     "ponytail": "5.3.3",
     "plugin_api": "1.19.6",
     "python": ">=3.11",
-    "node": ">=22",
+    "node": ">=24.15.0 (or isolated portable Node 24.15.0 fallback)",
     "optional_tools": {
       "dcg": "0.6.7"
+    },
+    "context_mode": {
+      "version": "2.2.21",
+      "git_tag": "v2.2.21",
+      "git_commit": "3569aa297b9d09cebb5c5597d2105301771a5017",
+      "npm_integrity": "sha512-yRYf8ME0gXKamwHxOdRZiFvcA1x7dbvqEvx+c3WalYoE7yYTRbPC6Bmw1IhDS15Gh5Ikd0Oy0Y4uB/BGT8l8JQ==",
+      "min_node": "24.15.0",
+      "license": "Elastic-2.0",
+      "plugin_skills": [
+        "ctx-doctor",
+        "ctx-stats",
+        "ctx-upgrade"
+      ]
+    },
+    "filesystem_context": {
+      "repository": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering",
+      "subtree": "skills/filesystem-context",
+      "commit": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
+      "license": "MIT"
     }
   },
   "portability_adaptations": [
-    "home prefixes rebased at restore",
+    "Antigravity uses workspace-aware stdio MCP wrapper and selective PreToolUse guard",
+    "Context Mode uses pinned npm runtime with isolated Node >=24.15.0 fallback launcher",
     "ECC memory code/dependencies vendored without full pack registration",
+    "Linux DCG PATH delimiter corrected only in restored copy",
     "MCP credentials replaced by environment references",
-    "native plugin paths resolved",
-    "Linux DCG PATH delimiter corrected only in restored copy"
+    "home prefixes rebased at restore",
+    "native plugin paths resolved"
   ],
   "authentication": "Provider and remote MCP credentials/sessions must be created locally; ECC itself uses local harness identity and repository binding.",
   "codex": {
@@ -14180,11 +14493,14 @@
     "mcp_servers": [
       "ecc-memory-vault",
       "context7",
-      "playwright"
+      "playwright",
+      "context-mode"
     ],
-    "expected_portable_skills": 50,
+    "expected_portable_skills": 54,
     "ponytail_skills": 6,
-    "hooks_trust": "Review and trust locally in Codex /hooks; trust decisions are not backed up."
+    "context_mode_skills": 3,
+    "optimization_skills": 1,
+    "hooks_trust": "Review and trust Ponytail and Context Mode hooks locally in Codex /hooks; trust decisions are not backed up."
   },
   "antigravity": {
     "root": ".gemini/config/skills",
@@ -14196,11 +14512,15 @@
       "code-review",
       "context7-mcp",
       "cross-harness-handoff",
+      "ctx-doctor",
+      "ctx-stats",
+      "ctx-upgrade",
       "design-taste-frontend",
       "design-taste-frontend-v1",
       "domain-modeling",
       "doubt-driven-development",
       "emil-design-eng",
+      "filesystem-context",
       "find-docs",
       "find-skills",
       "full-output-enforcement",
@@ -14240,11 +14560,30 @@
       "wayfinder",
       "writing-for-agents"
     ],
-    "expected_skills": 50,
+    "expected_skills": 54,
+    "categories": {
+      "core": 44,
+      "optimization": [
+        "filesystem-context"
+      ],
+      "plugin_ponytail": [
+        "ponytail",
+        "ponytail-audit",
+        "ponytail-debt",
+        "ponytail-gain",
+        "ponytail-help",
+        "ponytail-review"
+      ],
+      "plugin_context_mode": [
+        "ctx-doctor",
+        "ctx-stats",
+        "ctx-upgrade"
+      ]
+    },
     "deployment": "physical-files",
     "native_routing_tested": false
   },
-  "active_core_skills": 50,
+  "active_core_skills": 44,
   "definition_paths": [
     ".agents/skills/agent-browser/SKILL.md",
     ".agents/skills/agent-desktop/SKILL.md",
@@ -14255,6 +14594,7 @@
     ".agents/skills/design-taste-frontend-v1/SKILL.md",
     ".agents/skills/design-taste-frontend/SKILL.md",
     ".agents/skills/emil-design-eng/SKILL.md",
+    ".agents/skills/filesystem-context/SKILL.md",
     ".agents/skills/find-docs/SKILL.md",
     ".agents/skills/find-skills/SKILL.md",
     ".agents/skills/full-output-enforcement/SKILL.md",
@@ -14277,6 +14617,7 @@
     ".claude/skills/cross-harness-handoff/SKILL.md",
     ".claude/skills/design-taste-frontend-v1/SKILL.md",
     ".claude/skills/design-taste-frontend/SKILL.md",
+    ".claude/skills/filesystem-context/SKILL.md",
     ".claude/skills/find-skills/SKILL.md",
     ".claude/skills/full-output-enforcement/SKILL.md",
     ".claude/skills/gpt-taste/SKILL.md",
@@ -14312,6 +14653,9 @@
     ".codex/skills/wayfinder/SKILL.md",
     ".codex/skills/writing-for-agents/SKILL.md",
     ".config/opencode/skills/code-review/SKILL.md",
+    ".config/opencode/skills/ctx-doctor/SKILL.md",
+    ".config/opencode/skills/ctx-stats/SKILL.md",
+    ".config/opencode/skills/ctx-upgrade/SKILL.md",
     ".config/opencode/skills/domain-modeling/SKILL.md",
     ".config/opencode/skills/doubt-driven-development/SKILL.md",
     ".config/opencode/skills/grill-with-docs/SKILL.md",
@@ -14335,11 +14679,15 @@
     ".gemini/config/skills/code-review/SKILL.md",
     ".gemini/config/skills/context7-mcp/SKILL.md",
     ".gemini/config/skills/cross-harness-handoff/SKILL.md",
+    ".gemini/config/skills/ctx-doctor/SKILL.md",
+    ".gemini/config/skills/ctx-stats/SKILL.md",
+    ".gemini/config/skills/ctx-upgrade/SKILL.md",
     ".gemini/config/skills/design-taste-frontend-v1/SKILL.md",
     ".gemini/config/skills/design-taste-frontend/SKILL.md",
     ".gemini/config/skills/domain-modeling/SKILL.md",
     ".gemini/config/skills/doubt-driven-development/SKILL.md",
     ".gemini/config/skills/emil-design-eng/SKILL.md",
+    ".gemini/config/skills/filesystem-context/SKILL.md",
     ".gemini/config/skills/find-docs/SKILL.md",
     ".gemini/config/skills/find-skills/SKILL.md",
     ".gemini/config/skills/full-output-enforcement/SKILL.md",
@@ -14397,5 +14745,73 @@
   "optional_project_checkouts": {
     "ringkas": "$HOME/Projects/RINGKAS; project source/data are not included"
   },
-  "snapshot_id": "12a2c63179dcff660dbc44e6025b76e1ee0e9edf6e3a075bbf7bfd7a5bd2faf4"
+  "snapshot_id": "ba204e74fcfb49fbaaacb938e7b4c31973836a8fd0acafde9dc04f93b3dab280",
+  "skill_categories": {
+    "core": [
+      "agent-browser",
+      "agent-desktop",
+      "animate",
+      "brandkit",
+      "code-review",
+      "context7-mcp",
+      "cross-harness-handoff",
+      "design-taste-frontend",
+      "design-taste-frontend-v1",
+      "domain-modeling",
+      "doubt-driven-development",
+      "emil-design-eng",
+      "find-docs",
+      "find-skills",
+      "full-output-enforcement",
+      "gpt-taste",
+      "grill-with-docs",
+      "grilling",
+      "handoff",
+      "high-end-visual-design",
+      "image-to-code",
+      "imagegen-frontend-mobile",
+      "imagegen-frontend-web",
+      "impeccable",
+      "incremental-implementation",
+      "industrial-brutalist-ui",
+      "karpathy-guidelines",
+      "minimalist-ui",
+      "no-ai-slop",
+      "pick-ui-library",
+      "prototype",
+      "redesign-existing-projects",
+      "research",
+      "retro",
+      "reverse-engineer-anything",
+      "setup-matt-pocock-skills",
+      "stitch-design-taste",
+      "systematic-debugging",
+      "test-driven-development",
+      "ui-ux-pro-max",
+      "unified-memory",
+      "verification-before-completion",
+      "wayfinder",
+      "writing-for-agents"
+    ],
+    "optimization": [
+      "filesystem-context"
+    ],
+    "plugin_ponytail": [
+      "ponytail",
+      "ponytail-audit",
+      "ponytail-debt",
+      "ponytail-gain",
+      "ponytail-help",
+      "ponytail-review"
+    ],
+    "plugin_context_mode": [
+      "ctx-doctor",
+      "ctx-stats",
+      "ctx-upgrade"
+    ],
+    "opencode_builtin": [
+      "customize-opencode"
+    ]
+  },
+  "portable_skill_count": 54
 }

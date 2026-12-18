@@ -9,7 +9,7 @@ import uuid
 import csv
 import shutil
 
-from common import blocked, contained, dump, link, logical, private_path, render, sha
+from common import blocked, contained, context_mode_node_status, dump, link, logical, private_path, render, sha
 from secret_scan import scan_bytes
 
 def load_snapshot(repo):
@@ -232,6 +232,7 @@ def restore(repo, home, apply=False, replace=False):
         'snapshot_id': manifest['snapshot_id'], 'paths': [c['path'] for c in changes]}
     report['prerequisites'] = {name: bool(shutil.which(name)) for name in ['node', 'npm', 'git']}
     report['missing_runtime_prerequisites'] = [name for name, found in report['prerequisites'].items() if not found]
+    report['node_context_mode'] = context_mode_node_status(home)
     report['required_environment'] = manifest.get('required_environment', [])
     report['environment_not_set'] = [name for name in report['required_environment'] if not os.environ.get(name)]
     report['local_authentication'] = manifest.get('authentication', 'Create provider and remote MCP authentication locally')
@@ -316,9 +317,9 @@ def rollback(home, transaction, apply=False):
     pending, conflicts = [], []
     for record in journal['changes']:
         relative = record['path']
-        logical(relative if record['after']['kind'] != 'alias' else relative + '/SKILL.md')
+        logical(relative if record['after']['kind'] != 'alias' else relative + '/SKILL.md', include_rollback_only=True)
         path = home / relative
-        contained(home, relative)
+        contained(home, relative, include_rollback_only=True)
         current = rollback_state(state(path))
         if current == rollback_state(record['before']):
             continue
@@ -348,7 +349,7 @@ def rollback(home, transaction, apply=False):
     for record in reversed(pending):
         path = home / record['path']
         # Check parent containment without following the managed alias leaf.
-        contained(home, record['path'])
+        contained(home, record['path'], include_rollback_only=True)
         current = state(path)
         if current == record.get('owned_rollback_intermediate'):
             expected_current = record['owned_rollback_intermediate']

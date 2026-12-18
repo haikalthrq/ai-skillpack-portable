@@ -23,6 +23,12 @@
         "--api-key",
         "{env:CONTEXT7_API_KEY}"
       ]
+    },
+    "context-mode": {
+      "command": "node",
+      "args": [
+        "__PORTABLE_HOME__/.local/share/context-mode-portable/antigravity-mcp.mjs"
+      ]
     }
   }
 }

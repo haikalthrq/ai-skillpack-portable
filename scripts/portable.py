@@ -34,6 +34,11 @@ def main():
     run = sub.add_parser('run', help='Run pinned OpenCode with its own data directory, preserving other versions and sessions')
     run.add_argument('--home', type=Path, default=Path.home())
     run.add_argument('arguments', nargs=argparse.REMAINDER)
+    upgrade = sub.add_parser('upgrade-context-opt', help='Preview/apply additive Context Mode + filesystem-context upgrade on an existing home')
+    upgrade.add_argument('--home', type=Path, default=Path.home())
+    upgrade.add_argument('--apply', action='store_true')
+    upgrade.add_argument('--replace', action='store_true')
+    upgrade.add_argument('--isolated', action='store_true')
     undo = sub.add_parser('rollback')
     undo.add_argument('transaction')
     undo.add_argument('--home', type=Path, default=Path.home())
@@ -78,6 +83,9 @@ def main():
                         report['error'] = 'Runtime/bootstrap validation failed; the displayed restore transaction remains available for rollback.'
         elif args.action == 'verify':
             report = verify(args.repo.resolve(), args.home, args.native, args.antigravity)
+        elif args.action == 'upgrade-context-opt':
+            from context_opt import upgrade_context_opt
+            report = upgrade_context_opt(args.repo.resolve(), args.home, apply=args.apply, replace=args.replace, isolated=args.isolated)
         else:
             report = rollback(args.home, args.transaction, args.apply)
     except (ValueError, OSError) as error:

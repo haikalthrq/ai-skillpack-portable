@@ -10,6 +10,17 @@ import tempfile
 import shutil
 
 TOKEN = '__PORTABLE_HOME__'
+CONTEXT_MODE_VERSION = '2.2.21'
+CONTEXT_MODE_MIN_NODE = (24, 15, 0)
+CONTEXT_MODE_MIN_NODE_STR = '24.15.0'
+CONTEXT_MODE_GIT_TAG = 'v2.2.21'
+CONTEXT_MODE_GIT_COMMIT = '3569aa297b9d09cebb5c5597d2105301771a5017'
+CONTEXT_MODE_NPM_INTEGRITY = 'sha512-yRYf8ME0gXKamwHxOdRZiFvcA1x7dbvqEvx+c3WalYoE7yYTRbPC6Bmw1IhDS15Gh5Ikd0Oy0Y4uB/BGT8l8JQ=='
+FILESYSTEM_CONTEXT_REPO = 'https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering'
+FILESYSTEM_CONTEXT_COMMIT = '9f062cad10b9d2d46c0aa4206b025be6bb5a85b1'
+OPTIMIZATION_SKILLS = ('filesystem-context',)
+PONYTAIL_SKILLS = ('ponytail', 'ponytail-audit', 'ponytail-debt', 'ponytail-gain', 'ponytail-help', 'ponytail-review')
+CONTEXT_MODE_SKILLS = ('ctx-doctor', 'ctx-stats', 'ctx-upgrade')
 SKILL_ROOTS = ['.agents/skills', '.claude/skills', '.config/opencode/skills', '.opencode/skills',
                '.codex/skills', '.gemini/skills', '.gemini/config/skills', '.cline/skills',
                '.local/share/ponytail/skills']
@@ -17,7 +28,8 @@ TREE_ROOTS = SKILL_ROOTS + ['.config/opencode/commands', '.config/opencode/comma
     '.config/opencode/agents', '.config/opencode/agent', '.config/opencode/plugins',
     '.config/opencode/plugin', '.config/opencode/skill-source-licenses',
     '.opencode/commands', '.opencode/agents', '.opencode/plugins', '.opencode/.opencode/plugins',
-    '.local/share/opencode-portable/ecc-runtime', '.local/share/ponytail']
+    '.local/share/opencode-portable/ecc-runtime', '.local/share/ponytail',
+    '.local/share/context-mode-portable']
 SAFE_FILES = ['.config/opencode/AGENTS.md', '.config/opencode/opencode.jsonc',
     '.config/opencode/opencode.json', '.config/opencode/package.json', '.config/opencode/package-lock.json',
     '.opencode/opencode.json', '.opencode/package.json', '.opencode/package-lock.json',
@@ -26,10 +38,12 @@ SAFE_FILES = ['.config/opencode/AGENTS.md', '.config/opencode/opencode.jsonc',
     '.local/state/opencode/model.json', '.config/opencode/tui.json',
     '.claude/CLAUDE.md', '.codex/AGENTS.md', '.gemini/GEMINI.md',
     '.gemini/config/hooks.json', '.gemini/config/hooks/ecc-vault-hook.mjs',
+    '.gemini/config/hooks/context-mode-hook.mjs',
     '.gemini/config/portable.mcp_config.json',
     '.claude/hooks/ecc-vault-hook.mjs', '.claude/portable.hooks.json',
     '.config/cross-harness-memory/runtime.json',
     '.codex/portable.config.toml', '.local/share/codex-mcp/package.json', '.local/share/codex-mcp/package-lock.json']
+ROLLBACK_ONLY_FILES = {'.gemini/config/mcp_config.json'}
 DENIED_NAMES = {'auth.json', '.npmrc', '.pypirc', '.git-credentials', 'credentials.json',
     'credentials', 'cookies.json', 'session.json', 'tokens.json', 'token.json',
     'storage-state.json', 'storage_state.json', 'storagestate.json', 'auth-state.json',
@@ -53,21 +67,23 @@ def link(path):
             return False
     return False
 
-def allowed(relative):
+def allowed(relative, include_rollback_only=False):
+    if include_rollback_only and relative in ROLLBACK_ONLY_FILES:
+        return True
     return relative in SAFE_FILES or any(relative.startswith(root + '/') for root in TREE_ROOTS)
 
-def logical(relative):
+def logical(relative, include_rollback_only=False):
     if not isinstance(relative, str) or not relative:
         raise ValueError('Invalid logical path')
     p = PurePosixPath(relative)
     if p.is_absolute() or '\\' in relative:
         raise ValueError('Invalid logical path')
-    if any(x in {'', '.', '..'} or ':' in x for x in relative.split('/')) or not allowed(relative):
+    if any(x in {'', '.', '..'} or ':' in x for x in relative.split('/')) or not allowed(relative, include_rollback_only=include_rollback_only):
         raise ValueError('Path outside the migration allowlist: ' + relative)
     return relative
 
-def contained(home, relative, follow_leaf=False):
-    logical(relative)
+def contained(home, relative, follow_leaf=False, include_rollback_only=False):
+    logical(relative, include_rollback_only=include_rollback_only)
     destination = home / relative
     current = destination if follow_leaf else destination.parent
     while current != home:
@@ -139,9 +155,9 @@ def render(data, home, relative):
     return text.encode('utf-8')
 
 def command(args, **kwargs):
-    if args[0] == 'codex':
-        args = [shutil.which('codex') or 'codex'] + args[1:]
-    if os.name == 'nt' and args[0] in {'opencode', 'npm', 'npx', 'git', 'gh', 'agent-browser', 'uipro', 'ecc'}:
+    if args[0] in {'codex', 'claude'}:
+        args = [shutil.which(args[0]) or args[0]] + args[1:]
+    if os.name == 'nt' and args[0] in {'opencode', 'npm', 'npx', 'git', 'gh', 'agent-browser', 'uipro', 'ecc', 'context-mode'}:
         executable = args[0] + ('.exe' if args[0] in {'git', 'gh'} else '.cmd')
         args = [executable] + args[1:]
     options = {'check': True, 'text': True, 'encoding': 'utf-8'}
@@ -150,6 +166,44 @@ def command(args, **kwargs):
     else:
         options['capture_output'] = True
     return subprocess.run(args, **options, **kwargs)
+
+
+def parse_node_version(raw):
+    match = re.search(r'(\d+)\.(\d+)\.(\d+)', str(raw or ''))
+    return tuple(int(part) for part in match.groups()) if match else None
+
+
+def detect_node_version(executable='node'):
+    binary = shutil.which(executable) if executable == 'node' else str(executable)
+    if not binary or not Path(binary).exists():
+        return None, None
+    try:
+        out = subprocess.run([binary, '-v'], check=True, capture_output=True, text=True, encoding='utf-8', timeout=15).stdout.strip()
+        return out, parse_node_version(out)
+    except (OSError, subprocess.SubprocessError):
+        return None, None
+
+
+def isolated_node_binary(home):
+    root = Path(home) / '.local/share/context-mode-portable/node'
+    return root / ('node.exe' if os.name == 'nt' else 'bin/node')
+
+
+def context_mode_node_status(home=None):
+    sys_raw, sys_tuple = detect_node_version('node')
+    sys_ok = bool(sys_tuple and sys_tuple >= CONTEXT_MODE_MIN_NODE)
+    iso_bin = isolated_node_binary(home) if home is not None else None
+    iso_raw, iso_tuple = detect_node_version(iso_bin) if iso_bin and iso_bin.is_file() else (None, None)
+    iso_ok = bool(iso_tuple and iso_tuple >= CONTEXT_MODE_MIN_NODE)
+    return {
+        'min_node': CONTEXT_MODE_MIN_NODE_STR,
+        'system_node': sys_raw,
+        'system_meets_min': sys_ok,
+        'isolated_node': iso_raw,
+        'isolated_meets_min': iso_ok,
+        'ready': sys_ok or iso_ok,
+        'mode': 'system' if sys_ok else ('isolated' if iso_ok else 'needs-isolated-bootstrap'),
+    }
 
 def native_catalog(**kwargs):
     # Bun's CLI can exit before a large piped stdout is flushed on Linux.
@@ -169,9 +223,11 @@ def test_temp_root():
 def isolated_env(home):
     env = os.environ.copy()
     for key in list(env):
-        if key.startswith('OPENCODE_') or key.startswith('ECC_MEMORY_') or re.search(r'(API_KEY|TOKEN|PASSWORD|SECRET)$', key):
+        if key.startswith(('OPENCODE_', 'ECC_MEMORY_', 'CONTEXT_MODE_', 'CLAUDE_')) or re.search(r'(API_KEY|TOKEN|PASSWORD|SECRET)$', key):
             env.pop(key, None)
     env.update({'HOME': str(home), 'USERPROFILE': str(home), 'CODEX_HOME': str(home / '.codex'),
+        'CLAUDE_CONFIG_DIR': str(home / '.claude'),
+        'CONTEXT_MODE_DATA_DIR': str(home / '.context-mode'),
         'XDG_CONFIG_HOME': str(home / '.config'),
         'XDG_DATA_HOME': str(home / '.local/share/opencode-portable/data'), 'XDG_CACHE_HOME': str(home / '.cache'),
         'XDG_STATE_HOME': str(home / '.local/state'), 'APPDATA': str(home / 'AppData/Roaming'),

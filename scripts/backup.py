@@ -8,9 +8,13 @@ import shutil
 import tempfile
 import tomllib
 
-from common import (SKILL_ROOTS, TREE_ROOTS, SAFE_FILES, SKIP_DIRS, TOKEN, blocked, command, native_catalog,
-                    dump, link, logical, portable_bytes, sanitized_config, sha, strip_jsonc, session_storage, structured_credentials, structured_asset,
-                    isolated_env)
+from common import (CONTEXT_MODE_GIT_COMMIT, CONTEXT_MODE_GIT_TAG, CONTEXT_MODE_MIN_NODE_STR,
+                    CONTEXT_MODE_NPM_INTEGRITY, CONTEXT_MODE_SKILLS, CONTEXT_MODE_VERSION,
+                    FILESYSTEM_CONTEXT_COMMIT, FILESYSTEM_CONTEXT_REPO, OPTIMIZATION_SKILLS,
+                    PONYTAIL_SKILLS, SKILL_ROOTS, TREE_ROOTS, SAFE_FILES, SKIP_DIRS, TOKEN,
+                    blocked, command, native_catalog, dump, link, logical, portable_bytes,
+                    sanitized_config, sha, strip_jsonc, session_storage, structured_credentials,
+                    structured_asset, isolated_env, test_temp_root)
 from secret_scan import scan_bytes
 from antigravity import DEPRECATED, materialize_snapshot
 
@@ -83,10 +87,13 @@ def codex_profile(home):
                 secrets.append(value)
         if name == 'ecc-memory-vault':
             lines += ['', '[mcp_servers.ecc-memory-vault.env]', 'ECC_MEMORY_HARNESS = "codex"']
-    # Bootstrap installs this local, captured marketplace; no moving upstream HEAD.
+    # Bootstrap installs these local, captured/pinned marketplaces; no moving upstream HEAD.
     lines += ['', '[marketplaces.ponytail]', 'source_type = "local"',
               'source = "' + TOKEN + '/.local/share/ponytail"',
-              '', '[plugins."ponytail@ponytail"]', 'enabled = true']
+              '', '[plugins."ponytail@ponytail"]', 'enabled = true',
+              '', '[marketplaces.context-mode]', 'source_type = "local"',
+              'source = "' + TOKEN + '/.local/share/opencode-portable/tools/node_modules/context-mode"',
+              '', '[plugins."context-mode@context-mode"]', 'enabled = true']
     text = '\n'.join(lines) + '\n'
     tomllib.loads(text)
     return text.encode(), secrets, required, source
@@ -113,6 +120,10 @@ def antigravity_mcp_profile(home):
             'context7': {
                 'command': 'node',
                 'args': [TOKEN + '/.local/share/codex-mcp/node_modules/@upstash/context7-mcp/dist/index.js', '--api-key', '{env:CONTEXT7_API_KEY}'],
+            },
+            'context-mode': {
+                'command': 'node',
+                'args': [TOKEN + '/.local/share/context-mode-portable/antigravity-mcp.mjs'],
             },
         }
     }
@@ -260,6 +271,12 @@ def capture(home, repo):
                 for filename in ['LICENSE', 'AGENTS.md', 'package.json', '.claude-plugin/marketplace.json',
                                  'assets/codex-icon.png', 'assets/logo.png']:
                     add(source / filename, root + '/' + filename)
+            elif root == '.local/share/context-mode-portable':
+                # Only tiny portable JS wrappers; never capture downloaded isolated Node runtimes.
+                for filename in ['node24-run.mjs', 'antigravity-mcp.mjs']:
+                    candidate = source / filename
+                    if candidate.is_file():
+                        add(candidate, root + '/' + filename)
             else:
                 tree(source, root)
     for relative in SAFE_FILES:
@@ -343,9 +360,18 @@ def capture(home, repo):
         merge(merged, config)
     merged['$schema'] = 'https://opencode.ai/config.json'
     paths = [TOKEN + '/' + p for p in SKILL_ROOTS[:4]]
-    merged.setdefault('skills', {})['paths'] = sorted(set(merged.get('skills', {}).get('paths', []) + paths))
+    existing_paths = [portable_bytes(p.encode('utf-8'), home)[0].decode('utf-8') for p in merged.get('skills', {}).get('paths', [])]
+    merged.setdefault('skills', {})['paths'] = sorted(set(existing_paths + paths))
     if 'ecc-memory-vault' in merged.get('mcp', {}):
         merged['mcp']['ecc-memory-vault']['command'] = ['node', TOKEN + '/.agents/skills/cross-harness-handoff/scripts/memory-mcp.mjs']
+    if 'context-mode' in merged.get('mcp', {}):
+        merged['mcp']['context-mode']['command'] = [
+            'node',
+            TOKEN + '/.local/share/context-mode-portable/node24-run.mjs',
+            TOKEN + '/.local/share/opencode-portable/tools/node_modules/context-mode/server.mjs',
+            '--agent',
+            'opencode',
+        ]
     for relative, config in configs.items():
         # One authoritative generated global JSONC avoids competing global config files.
         if relative.startswith('.config/opencode/'):
@@ -358,7 +384,11 @@ def capture(home, repo):
         ['sanitized-config', 'portable-mcp-command', 'explicit-global-discovery', 'merged-native-plugins'])
 
     antigravity = materialize_snapshot(files, blobs, definitions, aliases)
-    native = [skill for skill in native_catalog(cwd=home, env=isolated_env(home)) if skill['name'] not in DEPRECATED]
+    cap_env = isolated_env(home)
+    with tempfile.TemporaryDirectory(prefix='portable-capture-native-', dir=test_temp_root()) as temp_ws:
+        fixture_ws = Path(temp_ws)
+        command(['git', 'init', '--quiet', str(fixture_ws)], env=cap_env, timeout=30)
+        native = [skill for skill in native_catalog(cwd=fixture_ws, env=cap_env) if skill['name'] not in DEPRECATED]
     inventory = [{'name': item['name'], 'description': item['description'],
         'builtin': item['location'] == '<built-in>',
         'definition_candidates': sorted(d['path'] for d in definitions if d['name'] == item['name'])}
@@ -368,32 +398,69 @@ def capture(home, repo):
             raise ValueError('Discovered skill outside approved roots: ' + item['name'])
     tool_versions = {}
     npm_root = Path(command(['npm', 'root', '--global']).stdout.strip())
-    for name in ['opencode-ai', 'agent-browser', 'agent-desktop', 'ui-ux-pro-max-cli']:
+    for name in ['opencode-ai', 'agent-browser', 'agent-desktop', 'ui-ux-pro-max-cli', 'context-mode']:
         candidates = [home / '.local/share/opencode-portable/tools/node_modules' / name, npm_root / name]
         root = next((p for p in candidates if (p / 'package.json').is_file()), None)
         if root:
             tool_versions[name] = json.loads((root / 'package.json').read_text())['version']
-    tool_versions.setdefault('opencode-ai', command(['opencode', '--version']).stdout.strip())
+    observed_opencode_version = command(['opencode', '--version'], env=cap_env).stdout.strip()
+    tool_versions.setdefault('opencode-ai', observed_opencode_version)
     tool_versions['ecc-universal'] = package['version']
+    tool_versions.setdefault('context-mode', CONTEXT_MODE_VERSION)
+    non_builtin = [s['name'] for s in inventory if not s['builtin']]
+    builtin_names = [s['name'] for s in inventory if s['builtin']]
+    opt_names = [n for n in non_builtin if n in OPTIMIZATION_SKILLS]
+    ponytail_names = [n for n in non_builtin if n in PONYTAIL_SKILLS]
+    cm_names = [n for n in non_builtin if n in CONTEXT_MODE_SKILLS]
+    core_names = [n for n in non_builtin if n not in set(opt_names) | set(ponytail_names) | set(cm_names)]
     manifest = {'schema': 'opencode-portable/v1', 'created_utc': datetime.now(timezone.utc).isoformat(),
-        'source_platform': os.name, 'opencode_version': command(['opencode', '--version']).stdout.strip(),
+        'source_platform': os.name, 'opencode_version': observed_opencode_version,
         'expected_discovery_count': len(inventory), 'skills': inventory, 'definitions': definitions,
+        'skill_categories': {
+            'core': core_names,
+            'optimization': opt_names,
+            'plugin_ponytail': ponytail_names,
+            'plugin_context_mode': cm_names,
+            'opencode_builtin': builtin_names,
+        },
         'aliases': sorted(aliases.values(), key=lambda x: x['path']), 'files': sorted(files.values(), key=lambda x: x['path']),
         'excluded': excluded, 'required_environment': sorted(required_env),
         'dependencies': {'installed_tools': tool_versions, 'vendored_ecc_dependencies': packages,
             'codex_mcp': json.loads((home / '.local/share/codex-mcp/package.json').read_text())['dependencies'],
             'ponytail': json.loads((home / '.local/share/ponytail/package.json').read_text())['version'],
-            'plugin_api': '1.19.6', 'python': '>=3.11', 'node': '>=22',
+            'context_mode': {
+                'version': tool_versions['context-mode'],
+                'git_tag': CONTEXT_MODE_GIT_TAG,
+                'git_commit': CONTEXT_MODE_GIT_COMMIT,
+                'npm_integrity': CONTEXT_MODE_NPM_INTEGRITY,
+                'min_node': CONTEXT_MODE_MIN_NODE_STR,
+                'license': 'Elastic-2.0',
+                'plugin_skills': list(CONTEXT_MODE_SKILLS),
+            },
+            'filesystem_context': {
+                'repository': FILESYSTEM_CONTEXT_REPO,
+                'subtree': 'skills/filesystem-context',
+                'commit': FILESYSTEM_CONTEXT_COMMIT,
+                'license': 'MIT',
+            },
+            'plugin_api': '1.19.6', 'python': '>=3.11', 'node': '>=24.15.0 (or isolated portable Node 24.15.0 fallback)',
             'optional_tools': {'dcg': '0.6.7'}},
         'portability_adaptations': ['home prefixes rebased at restore', 'ECC memory code/dependencies vendored without full pack registration',
             'MCP credentials replaced by environment references', 'native plugin paths resolved',
-            'Linux DCG PATH delimiter corrected only in restored copy'],
+            'Linux DCG PATH delimiter corrected only in restored copy',
+            'Context Mode uses pinned npm runtime with isolated Node >=24.15.0 fallback launcher',
+            'Antigravity uses workspace-aware stdio MCP wrapper and selective PreToolUse guard'],
         'authentication': 'Provider and remote MCP credentials/sessions must be created locally; ECC itself uses local harness identity and repository binding.'}
-    manifest['codex'] = {'profile': 'portable', 'mcp_servers': ['ecc-memory-vault', 'context7', 'playwright'],
-        'expected_portable_skills': len({d['name'] for d in definitions if d['path'].startswith(('.agents/skills/', '.codex/skills/', '.local/share/ponytail/skills/'))}),
-        'ponytail_skills': 6, 'hooks_trust': 'Review and trust locally in Codex /hooks; trust decisions are not backed up.'}
+    codex_skill_count = len({d['name'] for d in definitions if d['path'].startswith(('.agents/skills/', '.codex/skills/', '.local/share/ponytail/skills/'))}) + len(CONTEXT_MODE_SKILLS)
+    manifest['codex'] = {'profile': 'portable', 'mcp_servers': ['ecc-memory-vault', 'context7', 'playwright', 'context-mode'],
+        'expected_portable_skills': codex_skill_count,
+        'ponytail_skills': len(PONYTAIL_SKILLS),
+        'context_mode_skills': len(CONTEXT_MODE_SKILLS),
+        'optimization_skills': len(OPTIMIZATION_SKILLS),
+        'hooks_trust': 'Review and trust Ponytail and Context Mode hooks locally in Codex /hooks; trust decisions are not backed up.'}
     manifest['antigravity'] = antigravity
-    manifest['active_core_skills'] = antigravity['expected_skills']
+    manifest['active_core_skills'] = len(core_names)
+    manifest['portable_skill_count'] = antigravity['expected_skills']
     manifest['definition_paths'] = sorted(d['path'] for d in definitions)
     referenced_blobs = {record['blob'] for record in files.values()}
     for path in blobs.iterdir():

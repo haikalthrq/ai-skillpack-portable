@@ -16,13 +16,15 @@ import shutil
 import sys
 import zipfile
 
-from common import sha
+from common import CONTEXT_MODE_SKILLS, sha
 
 REPO = Path(__file__).resolve().parents[1]
 STRICT_KEYS = ('license', 'compatibility', 'allowed-tools')
 CODE_KEYS = ('disable-model-invocation', 'argument-hint')  # Claude Code only
 # Manual-only in Codex/OpenCode, but Claude may pick these from their (already narrow) descriptions.
 CLAUDE_AUTO_INVOKE = {'grill-with-docs', 'wayfinder'}
+# Supplied natively by the pinned Claude Code context-mode@context-mode plugin; avoid duplicates in ~/.claude/skills.
+PLUGIN_SUPPLIED = set(CONTEXT_MODE_SKILLS)
 DROP_FILES = {'agents/openai.yaml'}  # Codex UI metadata
 PLATFORM = re.compile(r'codex|opencode|antigravity|gemini|spawn_agent|apply_patch|update_plan|'
                       r'request_user_input|\$ponytail:|active-skill-base|~/\.agents/', re.I)
@@ -111,7 +113,7 @@ def skill_files(manifest, blobs):
     by_path = {f['path']: f for f in manifest['files']}
     skills = {}
     for definition in manifest['definitions']:
-        if definition['alias'] or definition['name'] in skills:
+        if definition['alias'] or definition['name'] in skills or definition['name'] in PLUGIN_SUPPLIED:
             continue
         root = definition['canonical'].rsplit('/', 1)[0] + '/'
         files = {}

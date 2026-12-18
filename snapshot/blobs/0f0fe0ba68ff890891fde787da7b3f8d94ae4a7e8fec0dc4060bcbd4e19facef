@@ -43,3 +43,11 @@ When resuming existing repository work, use `cross-harness-handoff` to check sha
 ## Browser verification
 
 For relevant interactive browser/frontend QA, use a functional native browser tool first; otherwise load `agent-browser` on demand. Inside Antigravity, prefer its native Browser Subagent/Chrome DevTools. Use uniquely named isolated sessions and close your own session after use. Scale browser checks to the change; backend-only, browser-unrelated C++/C#, documentation-only, unrelated Git, and trivial non-browser work need no browser launch. This adds no mandatory methodology or browser MCP.
+
+## Context optimization
+
+Use Context Mode (`ctx_execute`, `ctx_batch`, `ctx_index`, `ctx_search`, `ctx_resume`) and load `filesystem-context` on demand when work involves large tool or MCP outputs (such as Roblox Studio MCP responses, terrain raycast batches, coordinate arrays, large Luau scripts, or repetitive logs), files over ~16 KB, multi-iteration loops, or long sessions near compaction.
+
+- Prefer local computation (`ctx_execute` / scripts) for large numeric or coordinate datasets; print only needed summaries, slices, and all errors, warnings, or validation failures with full numeric precision.
+- Batch compatible read/inspection steps (`ctx_batch`) and offload large intermediate artifacts to scratch files (`filesystem-context`) instead of pasting raw payloads or regenerating identical Luau scripts/arrays in conversation history.
+- Keep simple single-turn edits, small reads/commands, and short MCP calls direct—never add compression overhead when raw output is already small, and never reduce terrain resolution, visual detail, or validation scope to save tokens.

@@ -1,16 +1,19 @@
 {
-  "snapshot_id": "12a2c63179dcff660dbc44e6025b76e1ee0e9edf6e3a075bbf7bfd7a5bd2faf4",
-  "created_utc": "2026-12-03T07:10:32.627332+00:00",
+  "snapshot_id": "ba204e74fcfb49fbaaacb938e7b4c31973836a8fd0acafde9dc04f93b3dab280",
+  "created_utc": "2026-12-18T16:12:59.736191+00:00",
   "codex": {
     "profile": "portable",
     "mcp_servers": [
       "ecc-memory-vault",
       "context7",
-      "playwright"
+      "playwright",
+      "context-mode"
     ],
-    "expected_portable_skills": 50,
+    "expected_portable_skills": 54,
     "ponytail_skills": 6,
-    "hooks_trust": "Review and trust locally in Codex /hooks; trust decisions are not backed up."
+    "context_mode_skills": 3,
+    "optimization_skills": 1,
+    "hooks_trust": "Review and trust Ponytail and Context Mode hooks locally in Codex /hooks; trust decisions are not backed up."
   },
   "antigravity": {
     "root": ".gemini/config/skills",
@@ -22,11 +25,15 @@
       "code-review",
       "context7-mcp",
       "cross-harness-handoff",
+      "ctx-doctor",
+      "ctx-stats",
+      "ctx-upgrade",
       "design-taste-frontend",
       "design-taste-frontend-v1",
       "domain-modeling",
       "doubt-driven-development",
       "emil-design-eng",
+      "filesystem-context",
       "find-docs",
       "find-skills",
       "full-output-enforcement",
@@ -66,17 +73,105 @@
       "wayfinder",
       "writing-for-agents"
     ],
-    "expected_skills": 50,
+    "expected_skills": 54,
+    "categories": {
+      "core": 44,
+      "optimization": [
+        "filesystem-context"
+      ],
+      "plugin_ponytail": [
+        "ponytail",
+        "ponytail-audit",
+        "ponytail-debt",
+        "ponytail-gain",
+        "ponytail-help",
+        "ponytail-review"
+      ],
+      "plugin_context_mode": [
+        "ctx-doctor",
+        "ctx-stats",
+        "ctx-upgrade"
+      ]
+    },
     "deployment": "physical-files",
     "native_routing_tested": false
   },
   "supported_targets": [
+    "claude-code",
     "codex",
     "opencode",
     "antigravity"
   ],
-  "active_core_skills": 50,
-  "discoverable_skills": 51,
+  "active_core_skills": 44,
+  "portable_skill_count": 54,
+  "skill_categories": {
+    "core": [
+      "agent-browser",
+      "agent-desktop",
+      "animate",
+      "brandkit",
+      "code-review",
+      "context7-mcp",
+      "cross-harness-handoff",
+      "design-taste-frontend",
+      "design-taste-frontend-v1",
+      "domain-modeling",
+      "doubt-driven-development",
+      "emil-design-eng",
+      "find-docs",
+      "find-skills",
+      "full-output-enforcement",
+      "gpt-taste",
+      "grill-with-docs",
+      "grilling",
+      "handoff",
+      "high-end-visual-design",
+      "image-to-code",
+      "imagegen-frontend-mobile",
+      "imagegen-frontend-web",
+      "impeccable",
+      "incremental-implementation",
+      "industrial-brutalist-ui",
+      "karpathy-guidelines",
+      "minimalist-ui",
+      "no-ai-slop",
+      "pick-ui-library",
+      "prototype",
+      "redesign-existing-projects",
+      "research",
+      "retro",
+      "reverse-engineer-anything",
+      "setup-matt-pocock-skills",
+      "stitch-design-taste",
+      "systematic-debugging",
+      "test-driven-development",
+      "ui-ux-pro-max",
+      "unified-memory",
+      "verification-before-completion",
+      "wayfinder",
+      "writing-for-agents"
+    ],
+    "optimization": [
+      "filesystem-context"
+    ],
+    "plugin_ponytail": [
+      "ponytail",
+      "ponytail-audit",
+      "ponytail-debt",
+      "ponytail-gain",
+      "ponytail-help",
+      "ponytail-review"
+    ],
+    "plugin_context_mode": [
+      "ctx-doctor",
+      "ctx-stats",
+      "ctx-upgrade"
+    ],
+    "opencode_builtin": [
+      "customize-opencode"
+    ]
+  },
+  "discoverable_skills": 55,
   "builtin_skills": [
     "customize-opencode"
   ],
@@ -143,6 +238,30 @@
       ]
     },
     {
+      "name": "ctx-doctor",
+      "description": "Check that context-mode is installed and working, as a table.",
+      "definition_paths": [
+        ".config/opencode/skills/ctx-doctor/SKILL.md",
+        ".gemini/config/skills/ctx-doctor/SKILL.md"
+      ]
+    },
+    {
+      "name": "ctx-stats",
+      "description": "Show how much context context-mode saved, as a detailed report.",
+      "definition_paths": [
+        ".config/opencode/skills/ctx-stats/SKILL.md",
+        ".gemini/config/skills/ctx-stats/SKILL.md"
+      ]
+    },
+    {
+      "name": "ctx-upgrade",
+      "description": "Update context-mode to the latest release.",
+      "definition_paths": [
+        ".config/opencode/skills/ctx-upgrade/SKILL.md",
+        ".gemini/config/skills/ctx-upgrade/SKILL.md"
+      ]
+    },
+    {
       "name": "customize-opencode",
       "description": "Use ONLY when the user is editing or creating opencode's own configuration: opencode.json, opencode.jsonc, files under .opencode/, or files under ~/.config/opencode/. Also use when creating or fixing opencode agents, subagents, skills, plugins, MCP servers, or permission rules. Do not use for the user's own application code, or for any project that is not configuring opencode itself.",
       "definition_paths": []
@@ -189,6 +308,15 @@
       "definition_paths": [
         ".agents/skills/emil-design-eng/SKILL.md",
         ".gemini/config/skills/emil-design-eng/SKILL.md"
+      ]
+    },
+    {
+      "name": "filesystem-context",
+      "description": "This skill should be used when agent work needs file-backed context: durable scratchpads, tool-output offloading, just-in-time discovery, cross-agent handoff files, filesystem memory, or cleanup policies for context stored outside the prompt.",
+      "definition_paths": [
+        ".agents/skills/filesystem-context/SKILL.md",
+        ".claude/skills/filesystem-context/SKILL.md",
+        ".gemini/config/skills/filesystem-context/SKILL.md"
       ]
     },
     {
@@ -529,21 +657,24 @@
       ]
     }
   ],
-  "definition_paths": 142,
-  "directory_aliases": 38,
-  "logical_files": 1395,
-  "unique_content_blobs": 921,
-  "logical_bytes": 20275662,
-  "stored_blob_bytes": 9994822,
+  "definition_paths": 151,
+  "directory_aliases": 39,
+  "logical_files": 1414,
+  "unique_content_blobs": 932,
+  "logical_bytes": 20403271,
+  "stored_blob_bytes": 10068625,
   "portability_transform_counts": {
     "retired-skills-removed": 1,
-    "home-rebase": 6,
+    "context-optimization-routing": 5,
+    "home-rebase": 5,
     "codex-portable-profile": 1,
     "portable-mcp-command": 3,
     "sanitized-config": 4,
     "vendored-runtime-path": 1,
     "explicit-global-discovery": 1,
     "merged-native-plugins": 1,
+    "context-mode-hook": 1,
+    "antigravity-physical-copy": 7,
     "portable-plugin-paths": 1
   },
   "dependencies": {
@@ -552,7 +683,8 @@
       "agent-browser": "0.45.0",
       "agent-desktop": "1.4.0",
       "ui-ux-pro-max-cli": "2.15.0",
-      "ecc-universal": "2.2.3"
+      "ecc-universal": "2.2.3",
+      "context-mode": "2.2.21"
     },
     "vendored_ecc_dependencies": {
       "ajv": "8.20.0",
@@ -568,9 +700,28 @@
     "ponytail": "5.3.3",
     "plugin_api": "1.19.6",
     "python": ">=3.11",
-    "node": ">=22",
+    "node": ">=24.15.0 (or isolated portable Node 24.15.0 fallback)",
     "optional_tools": {
       "dcg": "0.6.7"
+    },
+    "context_mode": {
+      "version": "2.2.21",
+      "git_tag": "v2.2.21",
+      "git_commit": "3569aa297b9d09cebb5c5597d2105301771a5017",
+      "npm_integrity": "sha512-yRYf8ME0gXKamwHxOdRZiFvcA1x7dbvqEvx+c3WalYoE7yYTRbPC6Bmw1IhDS15Gh5Ikd0Oy0Y4uB/BGT8l8JQ==",
+      "min_node": "24.15.0",
+      "license": "Elastic-2.0",
+      "plugin_skills": [
+        "ctx-doctor",
+        "ctx-stats",
+        "ctx-upgrade"
+      ]
+    },
+    "filesystem_context": {
+      "repository": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering",
+      "subtree": "skills/filesystem-context",
+      "commit": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
+      "license": "MIT"
     }
   },
   "observed_prerequisites": {
@@ -609,6 +760,11 @@
     {
       "path": ".claude/skills/design-taste-frontend-v1",
       "target": ".agents/skills/design-taste-frontend-v1",
+      "source_kind": "symlink"
+    },
+    {
+      "path": ".claude/skills/filesystem-context",
+      "target": ".agents/skills/filesystem-context",
       "source_kind": "symlink"
     },
     {

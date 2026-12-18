@@ -6,7 +6,7 @@ import re
 import urllib.parse
 import tempfile
 
-from common import command, isolated_env, link, render, sha, native_catalog, test_temp_root
+from common import CONTEXT_MODE_SKILLS, command, isolated_env, link, render, sha, native_catalog, test_temp_root
 from restore import load_snapshot, plan_restore
 
 def verify(repo, home=None, native=False, antigravity=False):
@@ -78,5 +78,11 @@ def verify(repo, home=None, native=False, antigravity=False):
         report['native_bodies_match_snapshot'] = bodies_match
         # Native paths must resolve inside the restored home, not the original profile.
         report['native_paths_isolated'] = all(item['location'] == '<built-in>' or Path(item['location']).resolve().is_relative_to(home) for item in catalog)
-        report['ok'] = report['ok'] and all(report[k] for k in ['native_names_match', 'native_descriptions_match', 'native_all_bodies_loaded', 'native_paths_isolated', 'native_bodies_match_snapshot'])
+        cm_version = manifest.get('dependencies', {}).get('installed_tools', {}).get('context-mode')
+        if cm_version:
+            from bootstrap import verify_context_mode_sums
+            cm_pkg = home / '.local/share/opencode-portable/tools/node_modules/context-mode'
+            cm_ok = (cm_pkg / 'package.json').is_file() and json.loads((cm_pkg / 'package.json').read_text(encoding='utf-8')).get('version') == cm_version and verify_context_mode_sums(cm_pkg)
+            report['context_mode_runtime_verified'] = cm_ok
+        report['ok'] = report['ok'] and all(report[k] for k in ['native_names_match', 'native_descriptions_match', 'native_all_bodies_loaded', 'native_paths_isolated', 'native_bodies_match_snapshot']) and report.get('context_mode_runtime_verified', True)
     return report

@@ -16,7 +16,7 @@ from verify import verify
 def integration(repo, native=False, tools=False):
     report = {'platform': platform.system(), 'python': platform.python_version(),
         'snapshot_id': load_snapshot(repo)[0]['snapshot_id'], 'checks': {}, 'ok': False}
-    with tempfile.TemporaryDirectory(prefix='opencode-portable-', dir=test_temp_root()) as temp:
+    with tempfile.TemporaryDirectory(prefix='opencode-portable-', dir=test_temp_root(), ignore_cleanup_errors=(os.name == 'nt')) as temp:
         home = Path(temp).resolve() / 'isolated HOME with spaces'
         home.mkdir()
         preview = restore(repo, home)
@@ -69,6 +69,25 @@ def integration(repo, native=False, tools=False):
         resumed = json.loads(command(['node', str(helper), 'mode=resume', 'source=opencode', '--repo', str(workspace)], env=env, timeout=60).stdout)
         assert resumed['mode'] == 'resume' and resumed['candidates'] == []
         report['checks']['restored_handoff_helper'] = True
+        fs_script = home / '.agents/skills/filesystem-context/scripts/filesystem_context.py'
+        assert fs_script.is_file()
+        fs_demo = command([sys.executable, '-B', str(fs_script)], cwd=workspace, env=env, timeout=60)
+        assert 'DEMO: Integrated Tool Output Handler' in fs_demo.stdout
+        report['checks']['filesystem_context_script_runs'] = True
+        hook_script = home / '.gemini/config/hooks/context-mode-hook.mjs'
+        assert hook_script.is_file()
+        hook_start = json.loads(command(['node', str(hook_script), 'session-start'],
+            input=json.dumps({'workspacePaths': [str(workspace)], 'conversationId': 'integ-1'}), env=env, timeout=30).stdout)
+        assert hook_start == {}
+        big_file = workspace / 'big_dataset.json'
+        big_file.write_text('x' * 55000, encoding='utf-8')
+        hook_deny = json.loads(command(['node', str(hook_script), 'pre-tool-use'],
+            input=json.dumps({'toolCall': {'name': 'read_file', 'args': {'Path': str(big_file)}}, 'cwd': str(workspace)}), env=env, timeout=30).stdout)
+        assert hook_deny.get('decision') == 'deny'
+        hook_allow = json.loads(command(['node', str(hook_script), 'pre-tool-use'],
+            input=json.dumps({'toolCall': {'name': 'read_file', 'args': {'Path': str(big_file), 'StartLine': 1, 'EndLine': 20}}, 'cwd': str(workspace)}), env=env, timeout=30).stdout)
+        assert hook_allow == {}
+        report['checks']['antigravity_context_mode_hook_selective'] = True
         if native:
             from bootstrap import bootstrap, install_plugin_dependencies
             if tools:
@@ -90,6 +109,38 @@ def integration(repo, native=False, tools=False):
                     desktop = json.loads(command([str(cli), 'version'], env=runtime_env, timeout=30).stdout)
                     assert desktop['ok'] and desktop['data']['version'] == desktop_version
                     report['runtime_versions']['agent-desktop'] = desktop_version
+                cm_version = expected_tools.get('context-mode')
+                if cm_version:
+                    cm_launcher = home / '.local/share/context-mode-portable/node24-run.mjs'
+                    cm_cli = home / '.local/share/opencode-portable/tools/node_modules/context-mode/cli.mjs'
+                    cm_out = command(['node', str(cm_launcher), str(cm_cli), '--version'], env=runtime_env, timeout=30).stdout.strip()
+                    assert cm_out == cm_version
+                    report['runtime_versions']['context-mode'] = cm_out
+                    import subprocess
+                    agy_mcp = home / '.local/share/context-mode-portable/antigravity-mcp.mjs'
+                    proc = subprocess.Popen(['node', str(agy_mcp)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                        stderr=subprocess.PIPE, text=True, encoding='utf-8', cwd=home, env=runtime_env)
+                    def _rpc(msg):
+                        proc.stdin.write(json.dumps(msg) + '\n')
+                        proc.stdin.flush()
+                        return json.loads(proc.stdout.readline()) if 'id' in msg else None
+                    try:
+                        _rpc({'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {'protocolVersion': '2025-11-25', 'capabilities': {}, 'clientInfo': {'name': 'antigravity', 'version': '1.0'}}})
+                        _rpc({'jsonrpc': '2.0', 'method': 'notifications/initialized', 'params': {}})
+                        tlist = _rpc({'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list', 'params': {}})
+                        assert len(tlist['result']['tools']) == 9
+                        ex = _rpc({'jsonrpc': '2.0', 'id': 3, 'method': 'tools/call', 'params': {'name': 'ctx_execute', 'arguments': {'language': 'javascript', 'code': 'console.log(JSON.stringify({n: 625, ok: true}))', 'intent': 'compute count'}}})
+                        assert not ex['result'].get('isError') and '625' in ex['result']['content'][0]['text']
+                        st = _rpc({'jsonrpc': '2.0', 'id': 4, 'method': 'tools/call', 'params': {'name': 'ctx_stats', 'arguments': {}}})
+                        assert not st['result'].get('isError')
+                    finally:
+                        proc.stdin.close()
+                        proc.wait(timeout=10)
+                    report['checks']['context_mode_stdio_mcp_functional'] = True
+                    if shutil.which('claude'):
+                        cl_list = command(['claude', 'plugin', 'list'], env=runtime_env, timeout=60).stdout
+                        assert 'context-mode@context-mode' in cl_list
+                        report['checks']['claude_context_mode_plugin_registered'] = True
                 runner = command([sys.executable, str(repo / 'scripts/portable.py'), 'run',
                     '--home', str(home), '--', '--version'], env=runtime_env, timeout=60).stdout.strip()
                 assert runner == report['runtime_versions']['opencode']

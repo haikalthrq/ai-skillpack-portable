@@ -33,7 +33,11 @@ class ClaudePortTests(unittest.TestCase):
         cls.temp.cleanup()
 
     def test_every_snapshot_skill_is_ported_once(self):
-        self.assertEqual(len(self.skills), 50)
+        # 44 core + 6 ponytail + 1 filesystem-context = 51; ctx-{doctor,stats,upgrade} come from the native Claude plugin.
+        self.assertEqual(len(self.skills), 51)
+        self.assertIn('filesystem-context', self.skills)
+        for plugin_skill in ('ctx-doctor', 'ctx-stats', 'ctx-upgrade'):
+            self.assertNotIn(plugin_skill, self.skills)
         self.assertNotIn('graphify', self.skills)
         self.assertEqual(sorted(p.stem for p in (self.out / 'upload').glob('*.zip')), self.skills)
 

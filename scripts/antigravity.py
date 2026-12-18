@@ -4,7 +4,7 @@ import json
 import os
 from pathlib import Path
 
-from common import link, private_path, sha, render
+from common import CONTEXT_MODE_SKILLS, OPTIMIZATION_SKILLS, PONYTAIL_SKILLS, link, private_path, sha, render
 
 ROOT = '.gemini/config/skills'
 DEPRECATED = {'caveman', 'officecli', 'graphify'}
@@ -12,7 +12,10 @@ CONFIG_FILES = (
     '.gemini/GEMINI.md',
     '.gemini/config/hooks.json',
     '.gemini/config/hooks/ecc-vault-hook.mjs',
+    '.gemini/config/hooks/context-mode-hook.mjs',
     '.gemini/config/portable.mcp_config.json',
+    '.local/share/context-mode-portable/node24-run.mjs',
+    '.local/share/context-mode-portable/antigravity-mcp.mjs',
 )
 
 def scalar(value):
@@ -110,7 +113,13 @@ def materialize_snapshot(files, blobs, definitions, aliases):
     unexpected = {p.split('/')[3] for p in files if p.startswith(ROOT + '/')} - sources.keys()
     if unexpected:
         raise ValueError('Unmapped Antigravity skills: ' + ', '.join(sorted(unexpected)))
-    return {'root': ROOT, 'skills': sorted(sources), 'expected_skills': len(sources),
+    names = sorted(sources)
+    opt = [n for n in names if n in OPTIMIZATION_SKILLS]
+    ponytail = [n for n in names if n in PONYTAIL_SKILLS]
+    cm = [n for n in names if n in CONTEXT_MODE_SKILLS]
+    core = [n for n in names if n not in set(opt) | set(ponytail) | set(cm)]
+    return {'root': ROOT, 'skills': names, 'expected_skills': len(names),
+            'categories': {'core': len(core), 'optimization': opt, 'plugin_ponytail': ponytail, 'plugin_context_mode': cm},
             'deployment': 'physical-files', 'native_routing_tested': False}
 
 
@@ -150,5 +159,5 @@ def verify_antigravity(manifest, home, data):
         except (OSError, ValueError):
             errors.append(relative + ': missing, modified or redirected')
     return {'ok': not errors, 'expected_skills': metadata['expected_skills'],
-            'physical_skills_verified': metadata['expected_skills'] - sum(1 for e in errors if not e.startswith('.gemini/')),
+            'physical_skills_verified': metadata['expected_skills'] - sum(1 for e in errors if not e.startswith(('.gemini/', '.local/'))),
             'errors': errors, 'native_routing_tested': False}

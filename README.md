@@ -1,8 +1,15 @@
-# Portable Codex, OpenCode and Google Antigravity environment, with a Claude port
+# Portable Claude Code, Codex, OpenCode and Google Antigravity environment
 
-Back up and restore skills for Codex, OpenCode and Google Antigravity, plus the existing Codex/OpenCode plugins and MCP connections. The snapshot keeps customized instructions, scripts, datasets, licenses and routing descriptions. `scripts/claude_port.py` additionally builds Claude Code and Claude app copies of the portable skills (see [Use Claude](#use-claude)).
+Back up and restore skills, plugins, hooks, routing instructions, and MCP connections for Claude Code, Codex, OpenCode, and Google Antigravity App/IDE. The snapshot keeps customized instructions, scripts, datasets, licenses, and routing descriptions. `scripts/claude_port.py` additionally builds Claude Code and Claude app copies of the portable skills (see [Use Claude](#use-claude)).
 
-The snapshot contains 44 unique active core skills plus six Ponytail skills (50 portable skills total). Antigravity, Codex and Claude Code all receive all 50 portable skills; OpenCode has 51 skill names (the 50 portable skills plus one built-in). Codex supplies its own system skills and account-managed OpenAI plugins. The retired `caveman`, `officecli` and `graphify` skills are excluded, and `backup` keeps them out of future captures.
+The snapshot preserves the **44 unique active core skills** baseline and tracks optimization and plugin skills separately:
+
+- **Core skills (44):** unchanged baseline across all four harnesses.
+- **Optimization skills (1):** `filesystem-context` (verbatim upstream subtree from `Agent-Skills-for-Context-Engineering@9f062cad10b9`, auto-invocable on demand).
+- **Plugin-bundled skills (9):** six Ponytail skills (`ponytail*`) plus three Context Mode helper skills (`ctx-doctor`, `ctx-stats`, `ctx-upgrade`, manual slash commands).
+- **OpenCode built-in (1):** `customize-opencode`.
+
+Totals by target: Antigravity receives **54 physical skill directories** (44 core + 1 optimization + 6 Ponytail + 3 Context Mode); Codex discovers **54 portable skills** (44 core + 1 optimization + 6 Ponytail via plugin + 3 Context Mode via plugin); OpenCode discovers **55 skill names** (54 + 1 built-in); `claude_port.py` ports **51 skills** (44 core + 1 optimization + 6 Ponytail, omitting `ctx-*` because Claude Code's native `context-mode@context-mode` plugin provides them directly). Retired `caveman`, `officecli`, and `graphify` skills remain excluded, and RTK/Headroom/Studio Lite are not installed.
 
 ## Install with an agent
 
@@ -24,6 +31,8 @@ Report what passed and what remains blocked.
 | Component | Version |
 |---|---|
 | OpenCode | 1.19.6 |
+| Context Mode | **2.2.21** (tag `v2.2.21` / `3569aa29`, ELv2, requires Node.js `>=24.15.0` or isolated portable Node `24.15.0`) |
+| Filesystem Context | `skills/filesystem-context` @ `9f062cad10b9` (MIT, verbatim upstream subtree only) |
 | Ponytail | 5.3.3 (hooks @ `ebd8654c`), all six skills |
 | ECC Universal | 2.2.3, memory code, required JS dependencies, and Antigravity/Claude hooks |
 | Context7 MCP | 4.9.2 |
@@ -33,13 +42,39 @@ Report what passed and what remains blocked.
 | Impeccable | 3.9.1 (pinned pure-markdown workflow; v4 binary engine not used) |
 | UI UX Pro Max CLI | 2.15.0 (dataset/scripts synced to `9ef93c0d`) |
 
-Bootstrap uses captured Ponytail files and locked npm packages. It leaves existing skill versions intact. The Codex `portable` profile includes ECC Memory Vault, Context7, Playwright and model preferences. OpenCode uses its captured configuration and a separate data directory. Restore writes Antigravity files through the same rollback journal.
+Bootstrap uses captured Ponytail files and locked/pinned npm packages (including `context-mode@2.2.21` verified against upstream `SHA256SUMS`). If the host system Node.js is older than `24.15.0`, bootstrap installs an isolated SHA-256-verified Node.js `24.15.0` runtime under `$HOME/.local/share/context-mode-portable/node/` without modifying the system Node installation. The Codex `portable` profile includes ECC Memory Vault, Context7, Playwright, Ponytail, Context Mode plugin registration (without auto-approving hook trust), and model preferences. OpenCode uses its captured configuration (with Context Mode native in-process plugin + local MCP) and a separate data directory. Restore writes Antigravity physical skills, hooks, and MCP wrappers through the same rollback journal.
+
+### Token optimization support by platform
+
+| Platform | Context Mode (`2.2.21`) | `filesystem-context` | Automatic activation & notes |
+|---|---|---|---|
+| **Claude Code** | **Native plugin + hooks + MCP** (`context-mode@context-mode` from pinned local package) | Auto-invocable skill (`~/.claude/skills/filesystem-context`) | Native `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `PostToolUseFailure` hooks + concise `CLAUDE.md` rule. |
+| **OpenAI Codex** | **Native plugin + hooks + MCP** (`context-mode@context-mode` local marketplace) | Auto-invocable skill (`~/.agents/skills/filesystem-context`) | Native plugin hooks (`SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`) + concise `AGENTS.md` rule. Hook trust is **never** auto-approved; review/trust in `/hooks`. |
+| **OpenCode** | **Native in-process plugin + local MCP** (`opencode.jsonc`, compatible with pinned 1.19.6 & 2.x) | Auto-invocable skill (`~/.agents/skills/filesystem-context`) | Native in-process hooks (`context`, `prompt`, `execute.before`, `execute.after`, `compaction`) + concise `AGENTS.md` rule. |
+| **Antigravity Desktop/IDE** | **Fallback stdio MCP + selective native `hooks.json` guard** (upstream dropped native Antigravity support in v2) | Physical directory skill (`~/.gemini/config/skills/filesystem-context`) | Workspace-aware `antigravity-mcp.mjs` exposes all 9 `ctx_*` tools; `context-mode-hook.mjs` tracks active workspace on `SessionStart` and guards >48 KB unranged `read_file` / >16 KB raw shell dumps on `PreToolUse`. Antigravity `PostToolUse` does not receive tool stdout, so post-hoc MCP response replacement is unavailable and relies on `GEMINI.md` routing + MCP tools. |
+
+### Upgrading an existing customized machine
+
+To add Context Mode and `filesystem-context` on a machine with existing custom configs (such as Roblox Studio MCP, custom OpenCode providers, or local skills) without overwriting unrelated settings:
+
+```sh
+python3 scripts/portable.py upgrade-context-opt           # read-only preview + conflict check
+python3 scripts/portable.py upgrade-context-opt --apply   # non-destructive merge + rollback journal
+```
+
+### Reproducible token-optimization benchmark
+
+```sh
+python3 scripts/benchmark_context_opt.py --report reports/context-optimization-benchmark.json
+```
+
+Measures exact UTF-8 context bytes, latency, validation failure recall (13/13 embedded faults across 625 terrain raycasts, ~18,000-character rail coordinates, a large Luau script, and 600 repetitive console log lines), numeric precision preservation, and zero compression overhead on simple coding tasks. Estimated tokens (`ceil(bytes/4)`) are separated from measured bytes and provider subscription quota.
 
 Credentials, browser sessions, private projects, transcripts, memory records and trust approvals stay on the source machine. Supply `CONTEXT7_API_KEY` locally after restore.
 
 ## Manual installation
 
-Install Git, Python 3.11+, Node.js 22+ and npm. Install Codex if you want its integration, then run:
+Install Git, Python 3.11+, Node.js 24.15+ (or Node.js 22+ with bootstrap's isolated portable Node 24.15.0 fallback for Context Mode) and npm. Install Codex and/or Claude Code if you want their integrations, then run:
 
 ```sh
 git clone https://github.com/haikalthrq/ai-skill-portable.git
@@ -57,7 +92,7 @@ Pass `--home` for an alternate home and place `--repo` before the action when se
 
 Install the Antigravity App or IDE, then run the migration above. Current snapshots always include its target; `--antigravity` requires that target explicitly. Bootstrap also accepts `--antigravity` to check that the snapshot includes it. It does not install Antigravity itself.
 
-Global skills live at `~/.gemini/config/skills/<skill>/SKILL.md` (50 skills, including the six Ponytail skills). Restore also deploys `~/.gemini/GEMINI.md`, ECC Memory Vault lifecycle hooks (`~/.gemini/config/hooks.json` + `~/.gemini/config/hooks/ecc-vault-hook.mjs`), and a sanitized MCP template at `~/.gemini/config/portable.mcp_config.json` (which can be merged into `~/.gemini/config/mcp_config.json` with `CONTEXT7_API_KEY` set locally). Every restored skill is a physical directory, including its scripts and references. Windows Antigravity does not follow NTFS junctions/reparse points, so this target never uses junctions or symlinks on any OS. An existing linked target blocks restore; preserve it and resolve the reported path before retrying. `--replace` does not bypass this check.
+Global skills live at `~/.gemini/config/skills/<skill>/SKILL.md` (54 physical directories: 44 core + 1 `filesystem-context` + 6 Ponytail + 3 Context Mode helper skills). Restore also deploys `~/.gemini/GEMINI.md` (with concise Context optimization routing), ECC Memory Vault and selective Context Mode lifecycle hooks (`~/.gemini/config/hooks.json`, `~/.gemini/config/hooks/ecc-vault-hook.mjs`, `~/.gemini/config/hooks/context-mode-hook.mjs`), portable launchers (`~/.local/share/context-mode-portable/node24-run.mjs`, `antigravity-mcp.mjs`), and a sanitized MCP template at `~/.gemini/config/portable.mcp_config.json` (merge into `~/.gemini/config/mcp_config.json` or use `portable.py upgrade-context-opt --apply` to add `context-mode` non-destructively while keeping `Roblox_Studio`, `CONTEXT7_API_KEY`, and local servers intact). Every restored skill is a physical directory, including its scripts and references. Windows Antigravity does not follow NTFS junctions/reparse points, so this target never uses junctions or symlinks on any OS. An existing linked target blocks restore; preserve it and resolve the reported path before retrying. `--replace` does not bypass this check.
 
 Start a new Antigravity conversation after restore. It reads skill names and descriptions from frontmatter and automatically loads relevant instructions for your prompt. You can also use `/<skill-name>`. See [Google's skill documentation](https://antigravity.google/docs/skills?tab=ide). This target covers the App/IDE global directory; the separate Antigravity CLI has a different global path.
 
@@ -65,7 +100,7 @@ Start a new Antigravity conversation after restore. It reads skill names and des
 
 Restore already gives Claude Code part of this environment: it writes `~/.claude/CLAUDE.md`, the ECC Memory Vault lifecycle hook (`~/.claude/hooks/ecc-vault-hook.mjs` + `~/.claude/portable.hooks.json` snippet for `settings.json`), a native `impeccable` copy and 18 `~/.claude/skills/<skill>` links that point at the original `~/.agents/skills/<skill>` folders. Those are the unmodified Codex/OpenCode skills.
 
-`scripts/claude_port.py` builds Claude-compatible copies of all 50 portable skills straight from the snapshot. It reads only `snapshot/` and writes nothing outside the output folder:
+`scripts/claude_port.py` builds Claude-compatible copies of 51 portable skills (44 core + 6 Ponytail + `filesystem-context`; `ctx-doctor`, `ctx-stats`, and `ctx-upgrade` are omitted because the native `context-mode@context-mode` Claude plugin provides them directly) straight from the snapshot. Bootstrap registers `context-mode@context-mode` natively from the pinned local package when `claude` CLI is installed. It reads only `snapshot/` and writes nothing outside the output folder:
 
 ```sh
 python3 scripts/claude_port.py          # .work/claude/skills/<skill>/ for Claude Code
@@ -93,9 +128,9 @@ codex -p portable
 
 Persist PATH in your shell profile or Windows user environment. Set `CONTEXT7_API_KEY` through your secret manager or local environment settings. Keep its value out of Git, command arguments and shell history.
 
-Use `-p portable` to select the restored MCP profile. Review Ponytail hooks in `/hooks`, trust them, then start a new chat. Commands include `$ponytail:ponytail-review` and `$ponytail:ponytail-help`.
+Use `-p portable` to select the restored MCP profile. Review Ponytail and Context Mode hooks in `/hooks`, trust them manually, then start a new chat. Commands include `$ponytail:ponytail-review`, `$ponytail:ponytail-help`, `$context-mode:ctx-stats`, and `$context-mode:ctx-doctor`.
 
-Snapshot restore leaves the main Codex config alone. Bootstrap adds the local Ponytail marketplace to it while preserving other entries.
+Snapshot restore leaves the main Codex config alone. Bootstrap adds the local Ponytail and Context Mode marketplaces to it while preserving other entries and leaving hook trust untouched.
 
 ### Start OpenCode
 

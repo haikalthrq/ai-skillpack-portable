@@ -1,0 +1,140 @@
+{
+  "ok": true,
+  "context_mode_version": "2.2.21",
+  "methodology": {
+    "measured_locally": "Exact UTF-8 payload byte counts, tool call counts, local wall-clock execution time (ms), validation failure recall, and numeric precision checks from live context-mode@2.2.21 stdio MCP and upstream filesystem_context.py.",
+    "estimated_tokens": "Computed as ceil(bytes / 4); explicitly an approximation, not provider tokenizer output.",
+    "subscription_quota_actual": "Not directly measurable from a local offline harness; actual subscription quota consumption depends on provider tokenizer, prompt caching, system prompt size, and billing tier."
+  },
+  "summary_heavy_scenarios": {
+    "scenarios_count": 4,
+    "total_raw_bytes_measured": 288264,
+    "total_context_bytes_measured": 2877,
+    "total_bytes_saved_measured": 285387,
+    "aggregate_context_reduction_pct": 99.0,
+    "estimated_tokens_before": 72066,
+    "estimated_tokens_after": 720,
+    "estimated_tokens_saved": 71346,
+    "validation_failures_detected": "13/13",
+    "simple_task_overhead_avoided": true
+  },
+  "scenarios": [
+    {
+      "id": "terrain_raycast_625",
+      "label": "625 simulated terrain raycast results (25x25 grid, 4 embedded faults)",
+      "strategy": "context-mode ctx_execute (local computation at full 25x25 resolution)",
+      "before": {
+        "raw_bytes": 199554,
+        "estimated_tokens": 49889,
+        "tool_calls": 1,
+        "latency_ms": 13.65
+      },
+      "after": {
+        "context_bytes": 328,
+        "estimated_tokens": 82,
+        "tool_calls": 1,
+        "latency_ms": 209.07
+      },
+      "bytes_saved": 199226,
+      "context_reduction_pct": 99.84,
+      "validation_failures_expected": 4,
+      "validation_failures_detected": 4,
+      "all_failures_preserved": true,
+      "numeric_precision_preserved": true
+    },
+    {
+      "id": "rail_coordinates_18k",
+      "label": "Rail coordinate dataset (17,970 chars, 144 stations, 3 embedded faults)",
+      "strategy": "filesystem-context ScratchPadManager offload + context-mode ctx_execute",
+      "before": {
+        "raw_bytes": 17970,
+        "estimated_tokens": 4493,
+        "tool_calls": 1,
+        "latency_ms": 7.39
+      },
+      "after": {
+        "context_bytes": 728,
+        "estimated_tokens": 182,
+        "tool_calls": 1,
+        "latency_ms": 143.93
+      },
+      "bytes_saved": 17242,
+      "context_reduction_pct": 95.95,
+      "validation_failures_expected": 3,
+      "validation_failures_detected": 3,
+      "all_failures_preserved": true,
+      "numeric_precision_preserved": true
+    },
+    {
+      "id": "large_luau_script",
+      "label": "Large procedural Luau script (19,755 B, 541 lines, 3 embedded defects)",
+      "strategy": "context-mode ctx_index + ctx_search (selective retrieval without loading full script)",
+      "before": {
+        "raw_bytes": 19755,
+        "estimated_tokens": 4939,
+        "tool_calls": 1,
+        "latency_ms": 10.03
+      },
+      "after": {
+        "context_bytes": 1445,
+        "estimated_tokens": 362,
+        "tool_calls": 2,
+        "latency_ms": 149.44
+      },
+      "bytes_saved": 18310,
+      "context_reduction_pct": 92.69,
+      "validation_failures_expected": 3,
+      "validation_failures_detected": 3,
+      "all_failures_preserved": true,
+      "numeric_precision_preserved": true
+    },
+    {
+      "id": "repetitive_console_logs",
+      "label": "Repetitive console logs (50,985 B, 600 lines, 3 embedded WARN/ERROR/FATAL lines)",
+      "strategy": "context-mode ctx_execute (collapse repetitive INFO lines, keep all WARN/ERROR/FATAL verbatim)",
+      "before": {
+        "raw_bytes": 50985,
+        "estimated_tokens": 12747,
+        "tool_calls": 1,
+        "latency_ms": 9.63
+      },
+      "after": {
+        "context_bytes": 376,
+        "estimated_tokens": 94,
+        "tool_calls": 1,
+        "latency_ms": 148.39
+      },
+      "bytes_saved": 50609,
+      "context_reduction_pct": 99.26,
+      "validation_failures_expected": 3,
+      "validation_failures_detected": 3,
+      "all_failures_preserved": true,
+      "numeric_precision_preserved": true
+    },
+    {
+      "id": "simple_coding_task",
+      "label": "Simple coding task (199 B helper function; must avoid compression overhead)",
+      "strategy": "direct passthrough (below threshold; hook and ScratchPadManager both bypass)",
+      "before": {
+        "raw_bytes": 199,
+        "estimated_tokens": 50,
+        "tool_calls": 1,
+        "latency_ms": 1.31
+      },
+      "after": {
+        "context_bytes": 199,
+        "estimated_tokens": 50,
+        "tool_calls": 1,
+        "latency_ms": 0.01
+      },
+      "bytes_saved": 0,
+      "context_reduction_pct": 0.0,
+      "validation_failures_expected": 0,
+      "validation_failures_detected": 0,
+      "all_failures_preserved": true,
+      "numeric_precision_preserved": true,
+      "overhead_avoided": true
+    }
+  ],
+  "ctx_stats_excerpt": "ctx_stats: 88.4% kept out all-time, 88.4% this session.\n\n```text\ncontext-mode stats\n────────────────────────────────────────────────────────────────────────────────\n\nThis session · 5 calls · <1m active\n  20.8 KB became 2.4 KB: 18.4 KB kept out (88.4%)\n  Without context-mode |████████████████████████████████████████|    20.8 KB\n  With context-mode    |█████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░|     2.4 KB\n  about 4.7K tokens kept out, 2.4% of a 200K window\n  (at 4 bytes per token; a Claude context window is 200K tokens)\n\nLast 7 days of use · 2026-12-12 to 2026-12-18"
+}

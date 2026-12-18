@@ -23,3 +23,10 @@ source = "__PORTABLE_HOME__/.local/share/ponytail"
 
 [plugins."ponytail@ponytail"]
 enabled = true
+
+[marketplaces.context-mode]
+source_type = "local"
+source = "__PORTABLE_HOME__/.local/share/opencode-portable/tools/node_modules/context-mode"
+
+[plugins."context-mode@context-mode"]
+enabled = true
