@@ -35,12 +35,12 @@ Report what passed and what remains blocked.
 | Filesystem Context | `skills/filesystem-context` @ `9f062cad10b9` (MIT, verbatim upstream subtree only) |
 | Ponytail | 5.3.3 (hooks @ `ebd8654c`), all six skills |
 | ECC Universal | 2.2.3, memory code, required JS dependencies, and Antigravity/Claude hooks |
-| Context7 MCP | 4.9.2 |
-| Playwright MCP | 0.0.86 |
-| Agent Browser | 0.45.0 |
-| Agent Desktop | 1.4.0 |
+| Context7 MCP | 4.9.15 |
+| Playwright MCP | 0.0.88 |
+| Agent Browser | 0.45.1 |
+| Agent Desktop | 1.4.1 |
 | Impeccable | 3.9.1 (pinned pure-markdown workflow; v4 binary engine not used) |
-| UI UX Pro Max CLI | 2.15.0 (dataset/scripts synced to `9ef93c0d`) |
+| UI UX Pro Max CLI | 2.15.0 (dataset/scripts synced to `babcba75`) |
 
 Bootstrap uses captured Ponytail files and locked/pinned npm packages (including `context-mode@2.2.21` verified against upstream `SHA256SUMS`). If the host system Node.js is older than `24.15.0`, bootstrap installs an isolated SHA-256-verified Node.js `24.15.0` runtime under `$HOME/.local/share/context-mode-portable/node/` without modifying the system Node installation. The Codex `portable` profile includes ECC Memory Vault, Context7, Playwright, Ponytail, Context Mode plugin registration (without auto-approving hook trust), and model preferences. OpenCode uses its captured configuration (with Context Mode native in-process plugin + local MCP) and a separate data directory. Restore writes Antigravity physical skills, hooks, and MCP wrappers through the same rollback journal.
 

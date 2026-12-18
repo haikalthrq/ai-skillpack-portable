@@ -1,0 +1,19 @@
+---
+name: impeccable
+description: "Primary frontend owner via shared Impeccable source; retains RINGKAS brand guidance for that verified project only, never globally."
+version: 3.9.1
+user-invocable: true
+argument-hint: "[craft|shape · audit|critique · animate|bolder|colorize|delight|layout|overdrive|quieter|typeset · adapt|clarify|distill · harden|onboard|optimize|polish · init|document|extract|live] [target]"
+license: Apache 2.0
+allowed-tools:
+  - Bash(npx impeccable *)
+  - Bash(node .claude/skills/impeccable/scripts/*)
+---
+
+# Native frontend adapter
+
+Read the shared primary workflow at `~/.agents/skills/impeccable/SKILL.md` once for an applicable task. Expand the user's home with the host's path conventions; this is the canonical workflow, not a second design skill to invoke.
+
+Bind `<active-skill-base>` to this loaded native directory. Resolve `scripts/` and `reference/` from here, preserving this provider's macros, scripts and platform references. Do not stack style philosophies for ordinary UI. User/project brand and supplied screenshot contracts win.
+
+This provider's complete original instructions remain at [references/preserved-provider-guidance.md](references/preserved-provider-guidance.md). Read a relevant heading only for provider-specific detail or explicit management/full-menu requests. Do not load the entire old body by default. Names, native paths, command capabilities and dependencies remain intact.

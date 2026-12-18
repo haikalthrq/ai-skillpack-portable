@@ -1,6 +1,6 @@
 {
-  "snapshot_id": "ba204e74fcfb49fbaaacb938e7b4c31973836a8fd0acafde9dc04f93b3dab280",
-  "created_utc": "2026-12-18T16:12:59.736191+00:00",
+  "snapshot_id": "4652d2333421bd521a6f17a50450bc4cf2da1c0c5959a705eeeeae69dc848e0c",
+  "created_utc": "2026-12-18T17:56:21.139449+00:00",
   "codex": {
     "profile": "portable",
     "mcp_servers": [
@@ -178,7 +178,7 @@
   "skills": [
     {
       "name": "agent-browser",
-      "description": "On-demand functional browser/UI testing, forms, screenshots and console/network investigation. Use when no equivalent native browser works or explicitly requested; native Antigravity/Codex tools take precedence.",
+      "description": "On-demand browser/UI testing, forms, screenshots, console/network QA when no native browser works or requested; Antigravity/Codex native wins.",
       "definition_paths": [
         ".agents/skills/agent-browser/SKILL.md",
         ".claude/skills/agent-browser/SKILL.md",
@@ -187,7 +187,7 @@
     },
     {
       "name": "agent-desktop",
-      "description": "Operate desktop apps on macOS, Windows, and Linux through native accessibility trees with agent-desktop. Use for desktop GUI tasks: observe controls, click, edit fields, navigate menus, manage windows, launch apps, or read notifications.\n",
+      "description": "Operate Windows/macOS/Linux desktop apps via native accessibility trees: inspect controls, click, edit fields, menus, windows, apps.",
       "definition_paths": [
         ".agents/skills/agent-desktop/SKILL.md",
         ".gemini/config/skills/agent-desktop/SKILL.md"
@@ -195,7 +195,7 @@
     },
     {
       "name": "animate",
-      "description": "Emil animation implementation specialist. Automatically use to build new purposeful animations, motion or transitions with appropriate tools, properties, easing, duration, interruption, exit and reduced-motion behavior. Existing easing or interaction refinement uses emil-design-eng.",
+      "description": "Emil animation specialist. Auto-use for new purposeful motion/transitions (easing, duration, interruption, exit, reduced-motion). Refinement uses emil-design-eng.",
       "definition_paths": [
         ".agents/skills/animate/SKILL.md",
         ".gemini/config/skills/animate/SKILL.md"
@@ -203,7 +203,7 @@
     },
     {
       "name": "brandkit",
-      "description": "Generate brand identity/logo systems and guideline boards. Use for requested branding/identity visual assets, not general UI coding or website reconstruction.",
+      "description": "Generate brand identity/logo systems and guideline boards for explicit branding requests, not general UI coding.",
       "definition_paths": [
         ".agents/skills/brandkit/SKILL.md",
         ".claude/skills/brandkit/SKILL.md",
@@ -212,7 +212,7 @@
     },
     {
       "name": "code-review",
-      "description": "Use for requested reviews, pre-merge/PR, or completion of significant implementation. Review against repository standards and the originating spec in separate subagents. Not after every tiny modification.",
+      "description": "Use for requested reviews, pre-merge/PR, or significant completed work; review against repo standards and spec in subagents, not tiny edits.",
       "definition_paths": [
         ".codex/skills/code-review/SKILL.md",
         ".config/opencode/skills/code-review/SKILL.md",
@@ -221,7 +221,7 @@
     },
     {
       "name": "context7-mcp",
-      "description": "Optional Context7 MCP reference for external library/API docs. Use when requested; normal documentation-dependent work calls the existing MCP directly.",
+      "description": "Optional Context7 MCP reference for external library/API docs; prefer calling the existing MCP directly.",
       "definition_paths": [
         ".agents/skills/context7-mcp/SKILL.md",
         ".gemini/config/skills/context7-mcp/SKILL.md"
@@ -229,7 +229,7 @@
     },
     {
       "name": "cross-harness-handoff",
-      "description": "Persist or resume repository work across coding harnesses. Use for switch harness, handoff, move to another agent/session, continue, resume, lanjut, or lanjutkan task sebelumnya; also check for a relevant handoff at the start of existing repository work. Verify shared ECC memory against current Git state before continuing.",
+      "description": "Persist/resume repo work across harnesses (switch harness, handoff, continue, resume, lanjut, lanjutkan); check ECC Memory Vault at repo start and verify against Git state.",
       "definition_paths": [
         ".agents/skills/cross-harness-handoff/SKILL.md",
         ".claude/skills/cross-harness-handoff/SKILL.md",
@@ -268,7 +268,7 @@
     },
     {
       "name": "design-taste-frontend",
-      "description": "Alternative frontend design owner for clearly experimental, distinctive art direction, creative portfolios, cinematic or expressive marketing sites, and unconventional composition or typography. Select automatically from that intent; ordinary UI and neutral landing pages use Impeccable.",
+      "description": "Alternative frontend owner for experimental art direction, creative portfolios, cinematic marketing, or unconventional typography. Ordinary UI uses Impeccable.",
       "definition_paths": [
         ".agents/skills/design-taste-frontend/SKILL.md",
         ".claude/skills/design-taste-frontend/SKILL.md",
@@ -277,7 +277,7 @@
     },
     {
       "name": "design-taste-frontend-v1",
-      "description": "Legacy v1 taste workflow. Use only when explicitly requested or a project requires its exact prior behavior; not the ordinary frontend default.",
+      "description": "Legacy v1 taste workflow; use only when explicitly requested or exact prior behavior is required.",
       "definition_paths": [
         ".agents/skills/design-taste-frontend-v1/SKILL.md",
         ".claude/skills/design-taste-frontend-v1/SKILL.md",
@@ -286,7 +286,7 @@
     },
     {
       "name": "domain-modeling",
-      "description": "Supporting domain-model discipline for grill-with-docs or wayfinder. Use when called by those workflows or explicitly requested to sharpen terminology, edit a glossary, or record a meaningful ADR.",
+      "description": "Supporting domain-model discipline for grill-with-docs/wayfinder or explicit requests to sharpen terminology, glossary, or ADRs.",
       "definition_paths": [
         ".codex/skills/domain-modeling/SKILL.md",
         ".config/opencode/skills/domain-modeling/SKILL.md",
@@ -295,7 +295,7 @@
     },
     {
       "name": "doubt-driven-development",
-      "description": "Use ONLY for non-trivial high-risk or uncertain decisions involving auth/security, payments, destructive migrations/data loss, concurrency/correctness, difficult architecture, or unfamiliar high-impact code. Bounded fresh-context adversarial review. Ask the user before each cross-model escalation.",
+      "description": "Use ONLY for high-risk/uncertain decisions (auth/security, payments, destructive migrations, concurrency, complex architecture). Bounded adversarial review; ask before cross-model escalation.",
       "definition_paths": [
         ".codex/skills/doubt-driven-development/SKILL.md",
         ".config/opencode/skills/doubt-driven-development/SKILL.md",
@@ -304,7 +304,7 @@
     },
     {
       "name": "emil-design-eng",
-      "description": "Emil Kowalski's motion and interaction-quality specialist. Automatically use to improve existing modal easing, transitions, micro-interactions, animation decisions or interaction polish. Supports the frontend owner; new animation construction uses animate.",
+      "description": "Emil motion/interaction specialist. Auto-use to polish existing modal easing, transitions, and micro-interactions. Supports frontend owner; new motion uses animate.",
       "definition_paths": [
         ".agents/skills/emil-design-eng/SKILL.md",
         ".gemini/config/skills/emil-design-eng/SKILL.md"
@@ -321,7 +321,7 @@
     },
     {
       "name": "find-docs",
-      "description": "Optional external-library documentation helper. Prefer the existing Context7 MCP directly; use this helper when explicitly requested, without reinstalling its CLI.",
+      "description": "Optional external-library docs helper; prefer Context7 MCP directly, use only when requested without reinstalling CLI.",
       "definition_paths": [
         ".agents/skills/find-docs/SKILL.md",
         ".gemini/config/skills/find-docs/SKILL.md"
@@ -329,7 +329,7 @@
     },
     {
       "name": "find-skills",
-      "description": "Find/install agent skills when the user asks to extend capabilities. Not a routine prerequisite for coding, verification or optimizing already installed skills.",
+      "description": "Find/install agent skills when requested to extend capabilities; not a prerequisite for coding or optimization.",
       "definition_paths": [
         ".agents/skills/find-skills/SKILL.md",
         ".claude/skills/find-skills/SKILL.md",
@@ -338,7 +338,7 @@
     },
     {
       "name": "full-output-enforcement",
-      "description": "Overrides default LLM truncation behavior. Enforces complete code generation, bans placeholder patterns, and handles token-limit splits cleanly. Apply to any task requiring exhaustive, unabridged output.",
+      "description": "Override truncation to enforce complete, unabridged code with zero placeholders and clean token-limit splits when needed.",
       "definition_paths": [
         ".agents/skills/full-output-enforcement/SKILL.md",
         ".claude/skills/full-output-enforcement/SKILL.md",
@@ -347,7 +347,7 @@
     },
     {
       "name": "gpt-taste",
-      "description": "Cinematic GSAP/AIDA scrolltelling and gapless bento design. Use for an explicit motion-heavy/Awwwards request or this named style, not ordinary product UI.",
+      "description": "Cinematic GSAP/AIDA scrolltelling and gapless bento design for explicit Awwwards/motion-heavy requests, not ordinary UI.",
       "definition_paths": [
         ".agents/skills/gpt-taste/SKILL.md",
         ".claude/skills/gpt-taste/SKILL.md",
@@ -356,7 +356,7 @@
     },
     {
       "name": "grill-with-docs",
-      "description": "Use for explicitly requested interviews or substantial ambiguous work with unresolved requirements, terminology, or design decisions worth preserving in ADRs or a glossary. Simple fixes do not need grilling.",
+      "description": "Interview for explicit requests or substantial ambiguous work needing shared requirements, terminology, ADRs, or glossary; skip for simple fixes.",
       "definition_paths": [
         ".codex/skills/grill-with-docs/SKILL.md",
         ".config/opencode/skills/grill-with-docs/SKILL.md",
@@ -365,7 +365,7 @@
     },
     {
       "name": "grilling",
-      "description": "Supporting interview primitive. Use when called by grill-with-docs or wayfinder, or explicitly requested to stress-test a plan or decision. Investigate discoverable facts yourself; interview for unresolved human decisions.",
+      "description": "Supporting interview primitive for grill-with-docs/wayfinder or explicit plan stress-tests; investigate facts first, ask unresolved human decisions.",
       "definition_paths": [
         ".codex/skills/grilling/SKILL.md",
         ".config/opencode/skills/grilling/SKILL.md",
@@ -374,7 +374,7 @@
     },
     {
       "name": "handoff",
-      "description": "Use when moving to a fresh session, switching models, context has become long/noisy, or another agent must continue. Preserve decisions, status, changed files, verification, unresolved issues, and artifact pointers.",
+      "description": "Summarize a session when switching sessions/models or context is long: decisions, status, changed files, checks, open issues, artifact links.",
       "definition_paths": [
         ".codex/skills/handoff/SKILL.md",
         ".config/opencode/skills/handoff/SKILL.md",
@@ -383,7 +383,7 @@
     },
     {
       "name": "high-end-visual-design",
-      "description": "Agency-style glass, double-bezel components and fluid motion. Use only for that explicitly requested visual language; not a default aesthetic for all frontends.",
+      "description": "Agency-style glass, double-bezel components, and fluid motion only when explicitly requested; not a default.",
       "definition_paths": [
         ".agents/skills/high-end-visual-design/SKILL.md",
         ".claude/skills/high-end-visual-design/SKILL.md",
@@ -392,7 +392,7 @@
     },
     {
       "name": "image-to-code",
-      "description": "Image-generation-first website implementation: generate references, analyze them, then build faithful code. Use for that explicit art-first workflow; supplied screenshot reconstruction belongs to the primary frontend workflow.",
+      "description": "Image-generation-first website build: generate references, analyze, then code faithfully; supplied screenshots use primary frontend workflow.",
       "definition_paths": [
         ".agents/skills/image-to-code/SKILL.md",
         ".claude/skills/image-to-code/SKILL.md",
@@ -401,7 +401,7 @@
     },
     {
       "name": "imagegen-frontend-mobile",
-      "description": "Generate iOS/Android app-screen and flow concept images with coherent device framing. Images only; use for mobile visual concepts, not websites, responsive web coding or native app implementation.",
+      "description": "Generate framed iOS/Android app-screen and flow concept images only; not websites, responsive web coding, or native code.",
       "definition_paths": [
         ".agents/skills/imagegen-frontend-mobile/SKILL.md",
         ".claude/skills/imagegen-frontend-mobile/SKILL.md",
@@ -410,7 +410,7 @@
     },
     {
       "name": "imagegen-frontend-web",
-      "description": "Generate website design-reference images, one horizontal image per section. Use for requested web comps/visual references, not ordinary UI coding or faithful reconstruction of an existing screenshot.",
+      "description": "Generate horizontal website section design-reference comps only; not ordinary UI coding or supplied-screenshot builds.",
       "definition_paths": [
         ".agents/skills/imagegen-frontend-web/SKILL.md",
         ".claude/skills/imagegen-frontend-web/SKILL.md",
@@ -419,7 +419,7 @@
     },
     {
       "name": "impeccable",
-      "description": "Primary frontend engineering for ordinary UI/components, UX quality review and faithful supplied-screenshot reconstruction. Preserve project stack/brand; whole-app redesign and image-generation workflows have dedicated specialists.",
+      "description": "Primary frontend owner via shared Impeccable source; retains RINGKAS brand guidance for that verified project only, never globally.",
       "definition_paths": [
         ".agents/skills/impeccable/SKILL.md",
         ".claude/skills/impeccable/SKILL.md",
@@ -430,7 +430,7 @@
     },
     {
       "name": "incremental-implementation",
-      "description": "Use for substantial or multi-file implementation in small reviewable slices: implement, verify, then continue. Avoid giant speculative changes. Trivial one-line changes need no artificial slicing or extra process.",
+      "description": "Substantial/multi-file work in small reviewable slices: implement, verify, continue. Skip artificial slicing for trivial edits.",
       "definition_paths": [
         ".codex/skills/incremental-implementation/SKILL.md",
         ".config/opencode/skills/incremental-implementation/SKILL.md",
@@ -439,7 +439,7 @@
     },
     {
       "name": "industrial-brutalist-ui",
-      "description": "Swiss industrial/blueprint or tactical CRT interface styling. Use for an explicitly requested brutalist/telemetry aesthetic, not all dashboards.",
+      "description": "Swiss industrial/blueprint or tactical CRT UI styling only for explicit brutalist/telemetry requests.",
       "definition_paths": [
         ".agents/skills/industrial-brutalist-ui/SKILL.md",
         ".claude/skills/industrial-brutalist-ui/SKILL.md",
@@ -448,7 +448,7 @@
     },
     {
       "name": "karpathy-guidelines",
-      "description": "Behavioral guidelines to reduce common LLM coding mistakes. Use when writing, reviewing, or refactoring code to avoid overcomplication, make surgical changes, surface assumptions, and define verifiable success criteria.",
+      "description": "Reduce LLM coding mistakes when writing/reviewing/refactoring: avoid overcomplication, make surgical edits, state assumptions, verify.",
       "definition_paths": [
         ".codex/skills/karpathy-guidelines/SKILL.md",
         ".config/opencode/skills/karpathy-guidelines/SKILL.md",
@@ -457,7 +457,7 @@
     },
     {
       "name": "minimalist-ui",
-      "description": "Warm editorial, monochrome/pastel and flat UI styling. Use for that explicitly requested aesthetic or this named skill, not every minimalist product task.",
+      "description": "Warm editorial, monochrome/pastel flat UI only when explicitly requested or named, not every minimalist task.",
       "definition_paths": [
         ".agents/skills/minimalist-ui/SKILL.md",
         ".claude/skills/minimalist-ui/SKILL.md",
@@ -466,7 +466,7 @@
     },
     {
       "name": "no-ai-slop",
-      "description": "Edit drafts into sharper, more human writing while preserving the writer's personal voice, or detect AI-slop patterns without rewriting. Use when the user wants a draft clearer, more direct, more opinionated, or less AI-sounding, or asks whether writing reads as AI.",
+      "description": "Edit prose into sharper, direct human writing while preserving voice, or detect AI-slop patterns without rewriting when asked.",
       "definition_paths": [
         ".agents/skills/no-ai-slop/SKILL.md",
         ".claude/skills/no-ai-slop/SKILL.md",
@@ -476,7 +476,7 @@
     },
     {
       "name": "pick-ui-library",
-      "description": "Pick the right library for a given frontend task from a curated, opinionated list — numbers, OTP inputs, charts, command menus, virtualization, drag and drop, toasts, state, styling, and more. Only runs when explicitly invoked; it does not trigger on its own.",
+      "description": "Pick the right frontend library from a curated opinionated list (charts, tables, toasts, DnD, OTP, state, styling). Explicit invocation only.",
       "definition_paths": [
         ".agents/skills/pick-ui-library/SKILL.md",
         ".gemini/config/skills/pick-ui-library/SKILL.md"
@@ -484,7 +484,7 @@
     },
     {
       "name": "ponytail",
-      "description": "Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read. Use on any coding task (writing, fixing, refactoring, reviewing, choosing dependencies) and when the user says \"ponytail\", \"be lazy\", \"simplest solution\", \"yagni\", or complains about over-engineering or bloat. Levels: lite, full (default), ultra.\n",
+      "description": "Lazy senior dev mode: smallest full solution, concise reply. Use on coding/review/dependency tasks or \"ponytail\", \"be lazy\", \"simplest solution\", \"yagni\". Levels: lite, full, ultra.",
       "definition_paths": [
         ".gemini/config/skills/ponytail/SKILL.md",
         ".local/share/ponytail/skills/ponytail/SKILL.md"
@@ -492,7 +492,7 @@
     },
     {
       "name": "ponytail-audit",
-      "description": "Quality audit of a whole repo: bugs, security holes, what breaks under real load, risky code without tests, slow paths, and what to delete, merge or split. Ranked, each finding explained in plain English. One-shot report, changes nothing. Use for \"audit this codebase\", \"review the whole repo\", \"find bloat\", \"what can I delete\", /ponytail-audit.\n",
+      "description": "Whole-repo read-only quality audit: bugs, security, load failures, untested risk, slow paths, bloat to delete/merge. Use for \"audit this codebase\", \"find bloat\", /ponytail-audit.",
       "definition_paths": [
         ".gemini/config/skills/ponytail-audit/SKILL.md",
         ".local/share/ponytail/skills/ponytail-audit/SKILL.md"
@@ -500,7 +500,7 @@
     },
     {
       "name": "ponytail-debt",
-      "description": "List every `shortcut:` comment (and older `ponytail:` ones) as a debt ledger. One-shot report, changes nothing. Use for \"ponytail debt\", \"what did ponytail defer\", \"list the shortcuts\", /ponytail-debt.\n",
+      "description": "Read-only ledger of every `shortcut:` (and `ponytail:`) comment. Use for \"ponytail debt\", \"list the shortcuts\", /ponytail-debt.",
       "definition_paths": [
         ".gemini/config/skills/ponytail-debt/SKILL.md",
         ".local/share/ponytail/skills/ponytail-debt/SKILL.md"
@@ -508,7 +508,7 @@
     },
     {
       "name": "ponytail-gain",
-      "description": "Show ponytail's measured savings (code, cost, speed) from the benchmark. One-shot display. Use for /ponytail-gain, \"what does ponytail save\", \"ponytail impact\".\n",
+      "description": "One-shot display of Ponytail benchmark savings (code, cost, speed). Use for /ponytail-gain, \"ponytail impact\".",
       "definition_paths": [
         ".gemini/config/skills/ponytail-gain/SKILL.md",
         ".local/share/ponytail/skills/ponytail-gain/SKILL.md"
@@ -516,7 +516,7 @@
     },
     {
       "name": "ponytail-help",
-      "description": "Quick reference for ponytail levels, skills and commands. One-shot display. Use for /ponytail-help, \"ponytail help\", \"how do I use ponytail\".\n",
+      "description": "Quick reference for Ponytail levels, skills, and commands. Use for /ponytail-help, \"ponytail help\".",
       "definition_paths": [
         ".gemini/config/skills/ponytail-help/SKILL.md",
         ".local/share/ponytail/skills/ponytail-help/SKILL.md"
@@ -524,7 +524,7 @@
     },
     {
       "name": "ponytail-review",
-      "description": "Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky code tested, is it fast enough, and is every line needed. Reads the connected code, not only the diff. Each finding is explained in plain English. Use for \"review this\", \"code review\", \"review the last commit\", \"review my PR\", \"is this over-engineered\", /ponytail-review.\n",
+      "description": "Change quality review (logic, safety, load, tests, perf, necessity) reading connected code, not only diff. Use for \"review this\", \"code review\", \"review my PR\", /ponytail-review.",
       "definition_paths": [
         ".gemini/config/skills/ponytail-review/SKILL.md",
         ".local/share/ponytail/skills/ponytail-review/SKILL.md"
@@ -532,7 +532,7 @@
     },
     {
       "name": "prototype",
-      "description": "Supporting prototype workflow for wayfinder tickets, or explicitly requested throwaway logic/state or UI exploration. Answer a specific design question with a cheap runnable artifact.",
+      "description": "Supporting prototype workflow for wayfinder tickets or explicit throwaway logic/UI exploration to answer a design question.",
       "definition_paths": [
         ".codex/skills/prototype/SKILL.md",
         ".config/opencode/skills/prototype/SKILL.md",
@@ -541,7 +541,7 @@
     },
     {
       "name": "redesign-existing-projects",
-      "description": "Audit and visually redesign an existing website/app while preserving stack, brand and functionality. Use for a requested redesign, not a small routine component change.",
+      "description": "Audit and visually redesign an existing site/app while preserving stack, brand, and behavior; only for requested redesigns.",
       "definition_paths": [
         ".agents/skills/redesign-existing-projects/SKILL.md",
         ".claude/skills/redesign-existing-projects/SKILL.md",
@@ -550,7 +550,7 @@
     },
     {
       "name": "research",
-      "description": "Supporting research workflow for wayfinder research tickets, or explicitly requested delegated primary-source research. Capture cited findings using the repository's existing note conventions.",
+      "description": "Supporting primary-source research for wayfinder tickets or explicit requests; record cited findings in repo note conventions.",
       "definition_paths": [
         ".codex/skills/research/SKILL.md",
         ".config/opencode/skills/research/SKILL.md",
@@ -559,7 +559,7 @@
     },
     {
       "name": "retro",
-      "description": "Use for requested retrospectives or unusually difficult/inefficient sessions. Suggest improvements to rules, navigation, checks, tooling, and MCP access; present findings before making environment changes.",
+      "description": "Run requested retrospectives or review difficult sessions; propose rule/tooling/check improvements and confirm before applying.",
       "definition_paths": [
         ".codex/skills/retro/SKILL.md",
         ".config/opencode/skills/retro/SKILL.md",
@@ -568,7 +568,7 @@
     },
     {
       "name": "reverse-engineer-anything",
-      "description": "Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web applications from a live instance or a capture. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip REA for ordinary source-repository architecture analysis.",
+      "description": "Reverse engineer native/managed/Electron/JS/packaged/firmware/browser targets with REA and build AgentEnv bundles from shipped artifacts or runtime evidence; skip for source-repo analysis.",
       "definition_paths": [
         ".agents/skills/reverse-engineer-anything/SKILL.md",
         ".gemini/config/skills/reverse-engineer-anything/SKILL.md"
@@ -576,7 +576,7 @@
     },
     {
       "name": "setup-matt-pocock-skills",
-      "description": "Use ONLY when explicitly requested, or when code-review/wayfinder needs missing per-repo tracker/doc configuration. Inspect existing conventions, propose setup, and confirm before editing. Not a global bootstrap.",
+      "description": "Explicit per-repo setup when code-review/wayfinder needs tracker/doc conventions; inspect, propose, and confirm before editing.",
       "definition_paths": [
         ".codex/skills/setup-matt-pocock-skills/SKILL.md",
         ".config/opencode/skills/setup-matt-pocock-skills/SKILL.md",
@@ -585,7 +585,7 @@
     },
     {
       "name": "stitch-design-taste",
-      "description": "Create semantic DESIGN.md guidance for Google Stitch handoff. Use for a Stitch/design-system export request, not ordinary frontend implementation.",
+      "description": "Create semantic DESIGN.md guidance for Google Stitch design-system handoff; not ordinary frontend coding.",
       "definition_paths": [
         ".agents/skills/stitch-design-taste/SKILL.md",
         ".claude/skills/stitch-design-taste/SKILL.md",
@@ -594,7 +594,7 @@
     },
     {
       "name": "systematic-debugging",
-      "description": "Use for non-trivial bugs, unexplained failures, regressions, flaky behavior, or unclear root causes. Reproduce and investigate systematically before proposing fixes.",
+      "description": "For non-trivial bugs, unexplained failures, regressions, or flaky behavior: reproduce and isolate root cause before fixing.",
       "definition_paths": [
         ".codex/skills/systematic-debugging/SKILL.md",
         ".config/opencode/skills/systematic-debugging/SKILL.md",
@@ -603,7 +603,7 @@
     },
     {
       "name": "test-driven-development",
-      "description": "Use ONLY when systematic-debugging calls for a failing regression test, or when the user explicitly requests test-driven development. On-demand dependency; not an automatic workflow for every feature or edit.",
+      "description": "On-demand dependency ONLY when systematic-debugging needs a failing regression test or user explicitly requests TDD.",
       "definition_paths": [
         ".codex/skills/test-driven-development/SKILL.md",
         ".config/opencode/skills/test-driven-development/SKILL.md",
@@ -612,7 +612,7 @@
     },
     {
       "name": "ui-ux-pro-max",
-      "description": "Supporting design intelligence for design-system exploration, style comparison, typography and palette research, industry-specific UI patterns, and a new project's visual direction. Automatically use when research materially helps; assist Impeccable or Taste without becoming another primary design owner.",
+      "description": "Supporting design intelligence for design-system exploration, style/typography/palette research, and new visual direction; assists Impeccable or Taste.",
       "definition_paths": [
         ".codex/skills/ui-ux-pro-max/SKILL.md",
         ".gemini/config/skills/ui-ux-pro-max/SKILL.md",
@@ -621,7 +621,7 @@
     },
     {
       "name": "unified-memory",
-      "description": "Share durable, inspectable context and handoffs between Claude, Codex, Hermes, Cursor, OpenCode, and other agents through the local ECC Memory Vault. Use when an agent must save work state, transfer context, resume another agent's task, or search shared project knowledge.",
+      "description": "Share durable context and handoffs across Claude, Codex, Hermes, Cursor, and OpenCode via local ECC Memory Vault (save, resume, transfer, search).",
       "definition_paths": [
         ".agents/skills/unified-memory/SKILL.md",
         ".claude/skills/unified-memory/SKILL.md",
@@ -631,7 +631,7 @@
     },
     {
       "name": "verification-before-completion",
-      "description": "Use before claiming a coding task fixed, complete, or passing. Run appropriate current tests, build, runtime, lint, typecheck, or configuration checks; inspect results and state exactly what they prove.",
+      "description": "Before claiming coding work fixed/complete/passing: run current tests/build/lint/typecheck/config checks and state exact proof.",
       "definition_paths": [
         ".codex/skills/verification-before-completion/SKILL.md",
         ".config/opencode/skills/verification-before-completion/SKILL.md",
@@ -640,7 +640,7 @@
     },
     {
       "name": "wayfinder",
-      "description": "Use ONLY for explicitly requested decision maps for large multi-session projects with unclear major architectural/product decisions. Resolve decisions before implementation. Not for ordinary features or bug fixes.",
+      "description": "Explicit decision maps for large multi-session projects with major unresolved architecture/product choices; not routine features/bugs.",
       "definition_paths": [
         ".codex/skills/wayfinder/SKILL.md",
         ".config/opencode/skills/wayfinder/SKILL.md",
@@ -649,7 +649,7 @@
     },
     {
       "name": "writing-for-agents",
-      "description": "Supporting writing reference called by retro. Use when that workflow calls it, or when explicitly requested for agent-facing skills, rules, or documentation. Keep routine work free of extra workflow stages.",
+      "description": "Supporting reference for retro or explicit agent-facing skills/rules/docs authoring; skip extra stages on routine work.",
       "definition_paths": [
         ".codex/skills/writing-for-agents/SKILL.md",
         ".config/opencode/skills/writing-for-agents/SKILL.md",
@@ -659,32 +659,30 @@
   ],
   "definition_paths": 151,
   "directory_aliases": 39,
-  "logical_files": 1414,
-  "unique_content_blobs": 932,
-  "logical_bytes": 20403271,
-  "stored_blob_bytes": 10068625,
+  "logical_files": 1422,
+  "unique_content_blobs": 936,
+  "logical_bytes": 20527150,
+  "stored_blob_bytes": 10127017,
   "portability_transform_counts": {
     "retired-skills-removed": 1,
-    "context-optimization-routing": 5,
-    "home-rebase": 5,
+    "home-rebase": 6,
     "codex-portable-profile": 1,
     "portable-mcp-command": 3,
     "sanitized-config": 4,
     "vendored-runtime-path": 1,
     "explicit-global-discovery": 1,
     "merged-native-plugins": 1,
-    "context-mode-hook": 1,
-    "antigravity-physical-copy": 7,
+    "antigravity-physical-copy": 202,
     "portable-plugin-paths": 1
   },
   "dependencies": {
     "installed_tools": {
       "opencode-ai": "1.19.6",
-      "agent-browser": "0.45.0",
-      "agent-desktop": "1.4.0",
+      "agent-browser": "0.45.1",
+      "agent-desktop": "1.4.1",
       "ui-ux-pro-max-cli": "2.15.0",
-      "ecc-universal": "2.2.3",
-      "context-mode": "2.2.21"
+      "context-mode": "2.2.21",
+      "ecc-universal": "2.2.3"
     },
     "vendored_ecc_dependencies": {
       "ajv": "8.20.0",
@@ -694,16 +692,10 @@
       "fast-deep-equal": "3.1.3"
     },
     "codex_mcp": {
-      "@playwright/mcp": "0.0.86",
-      "@upstash/context7-mcp": "4.9.2"
+      "@playwright/mcp": "0.0.88",
+      "@upstash/context7-mcp": "4.9.15"
     },
     "ponytail": "5.3.3",
-    "plugin_api": "1.19.6",
-    "python": ">=3.11",
-    "node": ">=24.15.0 (or isolated portable Node 24.15.0 fallback)",
-    "optional_tools": {
-      "dcg": "0.6.7"
-    },
     "context_mode": {
       "version": "2.2.21",
       "git_tag": "v2.2.21",
@@ -722,12 +714,18 @@
       "subtree": "skills/filesystem-context",
       "commit": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
       "license": "MIT"
+    },
+    "plugin_api": "1.19.6",
+    "python": ">=3.11",
+    "node": ">=24.15.0 (or isolated portable Node 24.15.0 fallback)",
+    "optional_tools": {
+      "dcg": "0.6.7"
     }
   },
   "observed_prerequisites": {
-    "node": "v22.23.4",
-    "python": "3.13.5",
-    "git": "git version 2.47.3"
+    "node": "v24.22.3",
+    "python": "3.14.6",
+    "git": "git version 2.55.0.windows.1"
   },
   "required_environment": [
     "CONTEXT7_API_KEY"
@@ -735,202 +733,207 @@
   "optional_projects": {
     "ringkas": "$HOME/Projects/RINGKAS; project source/data are not included"
   },
-  "excluded": [],
+  "excluded": [
+    {
+      "path": ".opencode/skills/ui-ux-pro-max/scripts/__pycache__",
+      "reason": "cache or unrelated dependency tree"
+    }
+  ],
   "aliases": [
     {
       "path": ".claude/skills/agent-browser",
       "target": ".agents/skills/agent-browser",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".claude/skills/brandkit",
       "target": ".agents/skills/brandkit",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".claude/skills/cross-harness-handoff",
       "target": ".agents/skills/cross-harness-handoff",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".claude/skills/design-taste-frontend",
       "target": ".agents/skills/design-taste-frontend",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".claude/skills/design-taste-frontend-v1",
       "target": ".agents/skills/design-taste-frontend-v1",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".claude/skills/filesystem-context",
       "target": ".agents/skills/filesystem-context",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".claude/skills/find-skills",
       "target": ".agents/skills/find-skills",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".claude/skills/full-output-enforcement",
       "target": ".agents/skills/full-output-enforcement",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".claude/skills/gpt-taste",
       "target": ".agents/skills/gpt-taste",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".claude/skills/high-end-visual-design",
       "target": ".agents/skills/high-end-visual-design",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".claude/skills/image-to-code",
       "target": ".agents/skills/image-to-code",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".claude/skills/imagegen-frontend-mobile",
       "target": ".agents/skills/imagegen-frontend-mobile",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".claude/skills/imagegen-frontend-web",
       "target": ".agents/skills/imagegen-frontend-web",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".claude/skills/industrial-brutalist-ui",
       "target": ".agents/skills/industrial-brutalist-ui",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".claude/skills/minimalist-ui",
       "target": ".agents/skills/minimalist-ui",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".claude/skills/no-ai-slop",
       "target": ".agents/skills/no-ai-slop",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".claude/skills/redesign-existing-projects",
       "target": ".agents/skills/redesign-existing-projects",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".claude/skills/stitch-design-taste",
       "target": ".agents/skills/stitch-design-taste",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".claude/skills/unified-memory",
       "target": ".agents/skills/unified-memory",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".cline/skills/cross-harness-handoff",
       "target": ".agents/skills/cross-harness-handoff",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".cline/skills/unified-memory",
       "target": ".agents/skills/unified-memory",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".codex/skills/code-review",
       "target": ".config/opencode/skills/code-review",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".codex/skills/domain-modeling",
       "target": ".config/opencode/skills/domain-modeling",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".codex/skills/doubt-driven-development",
       "target": ".config/opencode/skills/doubt-driven-development",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".codex/skills/grill-with-docs",
       "target": ".config/opencode/skills/grill-with-docs",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".codex/skills/grilling",
       "target": ".config/opencode/skills/grilling",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".codex/skills/handoff",
       "target": ".config/opencode/skills/handoff",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".codex/skills/incremental-implementation",
       "target": ".config/opencode/skills/incremental-implementation",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".codex/skills/karpathy-guidelines",
       "target": ".config/opencode/skills/karpathy-guidelines",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".codex/skills/prototype",
       "target": ".config/opencode/skills/prototype",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".codex/skills/research",
       "target": ".config/opencode/skills/research",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".codex/skills/retro",
       "target": ".config/opencode/skills/retro",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".codex/skills/setup-matt-pocock-skills",
       "target": ".config/opencode/skills/setup-matt-pocock-skills",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".codex/skills/systematic-debugging",
       "target": ".config/opencode/skills/systematic-debugging",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".codex/skills/test-driven-development",
       "target": ".config/opencode/skills/test-driven-development",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".codex/skills/ui-ux-pro-max",
       "target": ".opencode/skills/ui-ux-pro-max",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".codex/skills/verification-before-completion",
       "target": ".config/opencode/skills/verification-before-completion",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".codex/skills/wayfinder",
       "target": ".config/opencode/skills/wayfinder",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     },
     {
       "path": ".codex/skills/writing-for-agents",
       "target": ".config/opencode/skills/writing-for-agents",
-      "source_kind": "symlink"
+      "source_kind": "junction"
     }
   ]
 }

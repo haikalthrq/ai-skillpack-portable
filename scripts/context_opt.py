@@ -38,11 +38,11 @@ from common import (
 from restore import atomic_write, comparable, load_snapshot, make_alias, remove, rollback, state, state_root
 
 ROUTING_HEADING = 'Context optimization'
-ROUTING_BODY = """Use Context Mode (`ctx_execute`, `ctx_batch`, `ctx_index`, `ctx_search`, `ctx_resume`) and load `filesystem-context` on demand when work involves large tool or MCP outputs (such as Roblox Studio MCP responses, terrain raycast batches, coordinate arrays, large Luau scripts, or repetitive logs), files over ~16 KB, multi-iteration loops, or long sessions near compaction.
+ROUTING_BODY = """Use Context Mode (`ctx_execute`, `ctx_batch`, `ctx_index`, `ctx_search`, `ctx_resume`) and load `filesystem-context` on demand for large tool/MCP outputs (Roblox Studio MCP, terrain raycasts, coordinate arrays, large Luau scripts, repetitive logs), files >16 KB, multi-iteration loops, or sessions near compaction.
 
-- Prefer local computation (`ctx_execute` / scripts) for large numeric or coordinate datasets; print only needed summaries, slices, and all errors, warnings, or validation failures with full numeric precision.
-- Batch compatible read/inspection steps (`ctx_batch`) and offload large intermediate artifacts to scratch files (`filesystem-context`) instead of pasting raw payloads or regenerating identical Luau scripts/arrays in conversation history.
-- Keep simple single-turn edits, small reads/commands, and short MCP calls direct—never add compression overhead when raw output is already small, and never reduce terrain resolution, visual detail, or validation scope to save tokens.
+- Compute large numeric/coordinate datasets locally (`ctx_execute`/scripts); print only needed summaries, slices, and all errors/warnings/validation failures with full numeric precision.
+- Batch compatible reads (`ctx_batch`) and offload large intermediates to scratch files (`filesystem-context`) instead of pasting raw payloads or regenerating identical Luau scripts.
+- Keep simple single-turn edits, small reads/commands, and short MCP calls direct—no compression overhead on small outputs, and never reduce terrain resolution, visual detail, or validation scope.
 """
 
 INSTRUCTION_TARGETS = (

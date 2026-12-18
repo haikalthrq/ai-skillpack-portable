@@ -1,0 +1,7 @@
+---
+name: grill-with-docs
+description: "Interview for explicit requests or substantial ambiguous work needing shared requirements, terminology, ADRs, or glossary; skip for simple fixes."
+disable-model-invocation: true
+---
+
+Call the Skill tool twice, for "grilling" and "domain-modeling".

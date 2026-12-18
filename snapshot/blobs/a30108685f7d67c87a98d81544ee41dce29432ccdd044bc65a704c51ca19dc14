@@ -1,0 +1,19 @@
+# Cross-harness continuation
+
+When resuming existing repository work, use `cross-harness-handoff` to check shared ECC project memory before asking the user to repeat context. Verify recalled state against current Git/source/spec/ADR; the repository is authoritative. Pass its absolute Git root as `workspaceRoot` to ECC MCP calls. For a harness/session transfer, save a concise durable handoff through that skill. Details stay on-demand at `~/.agents/skills/cross-harness-handoff/SKILL.md`.
+
+# Computer use
+
+Use the `agent-desktop` skill and CLI first for computer-use tasks on the Windows desktop, including native applications, windows, and OS surfaces. Follow its platform guide. If the CLI is unavailable or cannot complete an interaction under its supported Windows modes, use Codex's native Computer Use or Screen Use capability when it can complete the task. An explicit user choice of tool takes precedence.
+
+# Browser verification
+
+Prefer the existing functional native browser/computer-use capability for relevant interactive browser tasks. Use `agent-browser` only as an on-demand fallback or when explicitly requested. Use uniquely named isolated sessions and close your own session afterward. Scope checks to browser implications; backend-only, browser-unrelated C++/C#, documentation-only, unrelated Git, and trivial non-browser changes need no browser launch. Choose one frontend owner: `impeccable` normally, `redesign-existing-projects` for requested whole-app redesign; differentiated image/style requests use their specialist. User/project brand and supplied references win.
+
+# Context optimization
+
+Use Context Mode (`ctx_execute`, `ctx_batch`, `ctx_index`, `ctx_search`, `ctx_resume`) and load `filesystem-context` on demand for large tool/MCP outputs (Roblox Studio MCP, terrain raycasts, coordinate arrays, large Luau scripts, repetitive logs), files >16 KB, multi-iteration loops, or sessions near compaction.
+
+- Compute large numeric/coordinate datasets locally (`ctx_execute`/scripts); print only needed summaries, slices, and all errors/warnings/validation failures with full numeric precision.
+- Batch compatible reads (`ctx_batch`) and offload large intermediates to scratch files (`filesystem-context`) instead of pasting raw payloads or regenerating identical Luau scripts.
+- Keep simple single-turn edits, small reads/commands, and short MCP calls direct—no compression overhead on small outputs, and never reduce terrain resolution, visual detail, or validation scope.

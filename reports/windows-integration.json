@@ -1,7 +1,7 @@
 {
   "platform": "Windows",
   "python": "3.14.6",
-  "snapshot_id": "ba204e74fcfb49fbaaacb938e7b4c31973836a8fd0acafde9dc04f93b3dab280",
+  "snapshot_id": "4652d2333421bd521a6f17a50450bc4cf2da1c0c5959a705eeeeae69dc848e0c",
   "checks": {
     "two_read_only_previews": true,
     "antigravity_physical_files_and_frontmatter": true,
@@ -20,14 +20,15 @@
     "one_command_migration": true,
     "codex_profile_skills_and_mcp_discovery": true,
     "restored_environment_can_be_backed_up_idempotently": true,
-    "full_snapshot_rollback_idempotence": true
+    "full_snapshot_rollback_idempotence": true,
+    "original_source_files_unchanged": 1220
   },
   "ok": true,
   "restore": {
-    "files": 1414,
+    "files": 1422,
     "aliases": 39,
     "expected_skills": 55,
-    "unique_blobs": 932,
+    "unique_blobs": 936,
     "broken_local_links": []
   },
   "antigravity": {
@@ -39,9 +40,9 @@
   },
   "runtime_versions": {
     "opencode": "1.19.6",
-    "agent-browser": "agent-browser 0.45.0",
+    "agent-browser": "agent-browser 0.45.1",
     "uipro": "2.15.0",
-    "agent-desktop": "1.4.0",
+    "agent-desktop": "1.4.1",
     "context-mode": "2.2.21"
   },
   "native": {

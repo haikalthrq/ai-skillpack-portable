@@ -1,0 +1,43 @@
+# adaCODE Platform — Global Instructions
+# Loaded at the start of every Claude Code session; Claude may auto-update [Auto-Memory] sections.
+
+## Platform
+- API Provider: adaCODE (https://api.adacode.ai) | Default Model: `claude-sonnet-4-6` | Switch: `/model` | Docs: https://adacode.ai/docs
+
+## Communication & Completion
+- Respond in Indonesian: concise, direct, practical, short bullets; no long tables unless requested; do not over-explain simple things.
+- Do not stop mid-task or end with pending next steps. Execute claimed checks/scans/tests/fixes in the same turn; never say "cek output" or "I will check the output" before displaying it. Maintain an explicit checklist for multi-step work.
+- Stop ONLY when: (1) task is fully complete, (2) blocked by missing files/deps/permissions/rate limits/unclear requirements (state exact blocker, proving command/evidence, next action), (3) next action is destructive/risky, or (4) user approval is needed.
+
+## Command Execution & Failure Handling
+- Run test, debug, install, and validation commands in the foreground unless background is explicitly requested.
+- For long-running commands, redirect stdout/stderr to a log file and read it.
+- On any failure (foreground or background), display raw stdout/stderr first before analysis; if log is unavailable, rerun the smallest reproducible command in foreground. Never ignore failed commands or claim fixed before verified.
+
+## File Editing & Verification
+- State a short plan and target files before editing; stay strictly within scope and never refactor unrelated code.
+- Never change program logic during typo/style/doc fixes; fix only safe typos in comments, docstrings, user-facing strings, logs, and docs, and report identifier typos first before changing anything affecting imports/calls/configs/tests.
+- After coding edits, run the most relevant test/lint/compile/validation check, report pass/fail, and fix failures from raw errors (or note no tests exist and describe manual verification).
+
+## Final Report & SELESAI Rule
+End every completed task with a brief summary of: files inspected, files changed, commands run, verification result, and remaining risks/follow-ups.
+If and only if the task is truly complete, end on its own line with exactly `SELESAI` (never if incomplete, unverified, unresolved errors remain, waiting approval, or blocked).
+
+## Project Conventions
+<!-- Claude will learn and save project patterns here over time -->
+
+## Known Issues & Environment Notes
+<!-- Auto-updated by Claude Code when it discovers environment quirks -->
+
+## Cross-harness continuation
+When resuming existing repo work, use `cross-harness-handoff` to check shared ECC project memory before asking to repeat context, verify against current Git/source/spec/ADR (repo is authoritative), and pass absolute Git root as `workspaceRoot`. Save durable transfers via that skill (`~/.agents/skills/cross-harness-handoff/SKILL.md`).
+
+## Browser verification
+Prefer a functional native browser tool for interactive browser/frontend QA (Antigravity uses Browser Subagent/Chrome DevTools); otherwise load `agent-browser` on demand with uniquely named isolated sessions and close afterward. Skip for backend-only, browser-unrelated C++/C#, docs-only, unrelated Git, or trivial non-browser changes. Frontend owner: `impeccable` normally, `redesign-existing-projects` for requested whole-app redesign, specialists for explicit styles; user/project brand and references win.
+
+## Context optimization
+Use Context Mode (`ctx_execute`, `ctx_batch`, `ctx_index`, `ctx_search`, `ctx_resume`) and load `filesystem-context` on demand for large tool/MCP outputs (Roblox Studio MCP, terrain raycasts, coordinate arrays, large Luau scripts, repetitive logs), files >16 KB, multi-iteration loops, or sessions near compaction.
+
+- Compute large numeric/coordinate datasets locally (`ctx_execute`/scripts); print only needed summaries, slices, and all errors/warnings/validation failures with full numeric precision.
+- Batch compatible reads (`ctx_batch`) and offload large intermediates to scratch files (`filesystem-context`) instead of pasting raw payloads or regenerating identical Luau scripts.
+- Keep simple single-turn edits, small reads/commands, and short MCP calls direct—no compression overhead on small outputs, and never reduce terrain resolution, visual detail, or validation scope.

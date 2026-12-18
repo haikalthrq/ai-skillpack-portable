@@ -27,13 +27,13 @@
         "raw_bytes": 199554,
         "estimated_tokens": 49889,
         "tool_calls": 1,
-        "latency_ms": 13.65
+        "latency_ms": 13.25
       },
       "after": {
         "context_bytes": 328,
         "estimated_tokens": 82,
         "tool_calls": 1,
-        "latency_ms": 209.07
+        "latency_ms": 394.78
       },
       "bytes_saved": 199226,
       "context_reduction_pct": 99.84,
@@ -50,13 +50,13 @@
         "raw_bytes": 17970,
         "estimated_tokens": 4493,
         "tool_calls": 1,
-        "latency_ms": 7.39
+        "latency_ms": 10.53
       },
       "after": {
         "context_bytes": 728,
         "estimated_tokens": 182,
         "tool_calls": 1,
-        "latency_ms": 143.93
+        "latency_ms": 211.03
       },
       "bytes_saved": 17242,
       "context_reduction_pct": 95.95,
@@ -73,13 +73,13 @@
         "raw_bytes": 19755,
         "estimated_tokens": 4939,
         "tool_calls": 1,
-        "latency_ms": 10.03
+        "latency_ms": 13.98
       },
       "after": {
         "context_bytes": 1445,
         "estimated_tokens": 362,
         "tool_calls": 2,
-        "latency_ms": 149.44
+        "latency_ms": 212.3
       },
       "bytes_saved": 18310,
       "context_reduction_pct": 92.69,
@@ -96,13 +96,13 @@
         "raw_bytes": 50985,
         "estimated_tokens": 12747,
         "tool_calls": 1,
-        "latency_ms": 9.63
+        "latency_ms": 11.66
       },
       "after": {
         "context_bytes": 376,
         "estimated_tokens": 94,
         "tool_calls": 1,
-        "latency_ms": 148.39
+        "latency_ms": 195.0
       },
       "bytes_saved": 50609,
       "context_reduction_pct": 99.26,
@@ -119,7 +119,7 @@
         "raw_bytes": 199,
         "estimated_tokens": 50,
         "tool_calls": 1,
-        "latency_ms": 1.31
+        "latency_ms": 9.46
       },
       "after": {
         "context_bytes": 199,
