@@ -77,8 +77,8 @@
   "skills": {
     "paths": [
       "__PORTABLE_HOME__/.agents/skills",
-      "__PORTABLE_HOME__/.claude/skills",
       "__PORTABLE_HOME__/.config/opencode/skills",
+      "__PORTABLE_HOME__/.local/share/ponytail/skills",
       "__PORTABLE_HOME__/.opencode/skills"
     ]
   }

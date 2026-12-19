@@ -4273,10 +4273,10 @@
     },
     {
       "path": ".config/opencode/opencode.jsonc",
-      "blob": "25ca9f9c71412233269dda0161f46b9ea649b3fe9c9389d4ceb075b4dda8a337",
-      "sha256": "25ca9f9c71412233269dda0161f46b9ea649b3fe9c9389d4ceb075b4dda8a337",
+      "blob": "c349348cca0390f251367662b9772202f0c942682b50233dcf9130df01f1ebcb",
+      "sha256": "c349348cca0390f251367662b9772202f0c942682b50233dcf9130df01f1ebcb",
       "source_sha256": "c114f0ea78621b3a23bce91306e8559d4318fea397a13cd27b750fb04c083fad",
-      "bytes": 2163,
+      "bytes": 2177,
       "executable": false,
       "transforms": [
         "explicit-global-discovery",
@@ -15009,7 +15009,8 @@
     "native plugin paths resolved",
     "Linux DCG PATH delimiter corrected only in restored copy",
     "Context Mode uses pinned npm runtime with isolated Node >=24.15.0 fallback launcher",
-    "Antigravity uses workspace-aware stdio MCP wrapper and selective PreToolUse guard"
+    "Antigravity uses workspace-aware stdio MCP wrapper and selective PreToolUse guard",
+    "OpenCode skill paths exclude Claude Code's ~/.claude/skills and name the Ponytail skills directly"
   ],
   "authentication": "Provider and remote MCP credentials/sessions must be created locally; ECC itself uses local harness identity and repository binding.",
   "codex": {
@@ -15270,5 +15271,5 @@
   "optional_project_checkouts": {
     "ringkas": "$HOME/Projects/RINGKAS; project source/data are not included"
   },
-  "snapshot_id": "4652d2333421bd521a6f17a50450bc4cf2da1c0c5959a705eeeeae69dc848e0c"
+  "snapshot_id": "b9c908e4d7de80995c7a5ee8742ecaf9c78cbb9c39694616fb7481afc0df8c72"
 }

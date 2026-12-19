@@ -8,6 +8,7 @@ import os
 import subprocess
 
 from backup import capture
+from common import OPENCODE_SPLIT_ENV
 from restore import restore, rollback
 from verify import verify
 
@@ -52,6 +53,8 @@ def main():
             binary = prefix / 'opencode-ai' / package['bin']['opencode']
             env = os.environ.copy()
             env['XDG_DATA_HOME'] = str(home / '.local/share/opencode-portable/data')
+            for name, value in OPENCODE_SPLIT_ENV.items():
+                env.setdefault(name, value)
             env['PATH'] = str(prefix / '.bin') + os.pathsep + env.get('PATH', '')
             arguments = args.arguments[1:] if args.arguments[:1] == ['--'] else args.arguments
             return subprocess.call([str(binary)] + arguments, env=env)

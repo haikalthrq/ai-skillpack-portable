@@ -24,6 +24,12 @@ CONTEXT_MODE_SKILLS = ('ctx-doctor', 'ctx-stats', 'ctx-upgrade')
 SKILL_ROOTS = ['.agents/skills', '.claude/skills', '.config/opencode/skills', '.opencode/skills',
                '.codex/skills', '.gemini/skills', '.gemini/config/skills', '.cline/skills',
                '.local/share/ponytail/skills']
+# OpenCode scans these only. `.claude/skills` belongs to Claude Code and may hold claude_port.py copies
+# with the same names; scanning it makes OpenCode pick either copy at random. The Ponytail path is explicit
+# because its OpenCode 1 plugin does not register skills in OpenCode 2.
+OPENCODE_SKILL_PATHS = ['.agents/skills', '.config/opencode/skills', '.local/share/ponytail/skills', '.opencode/skills']
+# OpenCode also scans ~/.claude/skills on its own unless this is set; dropping the path is not enough.
+OPENCODE_SPLIT_ENV = {'OPENCODE_DISABLE_CLAUDE_CODE_SKILLS': '1'}
 TREE_ROOTS = SKILL_ROOTS + ['.config/opencode/commands', '.config/opencode/command',
     '.config/opencode/agents', '.config/opencode/agent', '.config/opencode/plugins',
     '.config/opencode/plugin', '.config/opencode/skill-source-licenses',
@@ -233,7 +239,7 @@ def isolated_env(home):
         'XDG_STATE_HOME': str(home / '.local/state'), 'APPDATA': str(home / 'AppData/Roaming'),
         'LOCALAPPDATA': str(home / 'AppData/Local'), 'OPENCODE_CONFIG_DIR': str(home / '.config/opencode'),
         'OPENCODE_TEST_HOME': str(home), 'PYTHONDONTWRITEBYTECODE': '1', 'IMPECCABLE_NO_UPDATE_CHECK': '1',
-        'ECC_MEMORY_HARNESS': 'opencode'})
+        'ECC_MEMORY_HARNESS': 'opencode', **OPENCODE_SPLIT_ENV})
     bin_directory = home / '.local/share/opencode-portable/tools/node_modules/.bin'
     if bin_directory.is_dir():
         env['PATH'] = str(bin_directory) + os.pathsep + env.get('PATH', '')
