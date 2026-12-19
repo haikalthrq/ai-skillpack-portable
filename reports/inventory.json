@@ -1,5 +1,5 @@
 {
-  "snapshot_id": "4652d2333421bd521a6f17a50450bc4cf2da1c0c5959a705eeeeae69dc848e0c",
+  "snapshot_id": "b9c908e4d7de80995c7a5ee8742ecaf9c78cbb9c39694616fb7481afc0df8c72",
   "created_utc": "2026-12-18T17:56:21.139449+00:00",
   "codex": {
     "profile": "portable",
@@ -661,8 +661,8 @@
   "directory_aliases": 39,
   "logical_files": 1422,
   "unique_content_blobs": 936,
-  "logical_bytes": 20527150,
-  "stored_blob_bytes": 10127017,
+  "logical_bytes": 20527164,
+  "stored_blob_bytes": 10127031,
   "portability_transform_counts": {
     "retired-skills-removed": 1,
     "home-rebase": 6,

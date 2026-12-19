@@ -1,7 +1,7 @@
 {
   "platform": "Windows",
   "python": "3.14.6",
-  "snapshot_id": "4652d2333421bd521a6f17a50450bc4cf2da1c0c5959a705eeeeae69dc848e0c",
+  "snapshot_id": "b9c908e4d7de80995c7a5ee8742ecaf9c78cbb9c39694616fb7481afc0df8c72",
   "checks": {
     "two_read_only_previews": true,
     "antigravity_physical_files_and_frontmatter": true,
@@ -20,8 +20,7 @@
     "one_command_migration": true,
     "codex_profile_skills_and_mcp_discovery": true,
     "restored_environment_can_be_backed_up_idempotently": true,
-    "full_snapshot_rollback_idempotence": true,
-    "original_source_files_unchanged": 1220
+    "full_snapshot_rollback_idempotence": true
   },
   "ok": true,
   "restore": {

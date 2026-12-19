@@ -11,7 +11,7 @@ import tomllib
 from common import (CONTEXT_MODE_GIT_COMMIT, CONTEXT_MODE_GIT_TAG, CONTEXT_MODE_MIN_NODE_STR,
                     CONTEXT_MODE_NPM_INTEGRITY, CONTEXT_MODE_SKILLS, CONTEXT_MODE_VERSION,
                     FILESYSTEM_CONTEXT_COMMIT, FILESYSTEM_CONTEXT_REPO, OPTIMIZATION_SKILLS,
-                    PONYTAIL_SKILLS, SKILL_ROOTS, TREE_ROOTS, SAFE_FILES, SKIP_DIRS, TOKEN,
+                    OPENCODE_SKILL_PATHS, PONYTAIL_SKILLS, SKILL_ROOTS, TREE_ROOTS, SAFE_FILES, SKIP_DIRS, TOKEN,
                     blocked, command, native_catalog, dump, link, logical, portable_bytes,
                     sanitized_config, sha, strip_jsonc, session_storage, structured_credentials,
                     structured_asset, isolated_env, test_temp_root)
@@ -359,9 +359,9 @@ def capture(home, repo):
     for config in configs.values():
         merge(merged, config)
     merged['$schema'] = 'https://opencode.ai/config.json'
-    paths = [TOKEN + '/' + p for p in SKILL_ROOTS[:4]]
+    paths = [TOKEN + '/' + p for p in OPENCODE_SKILL_PATHS]
     existing_paths = [portable_bytes(p.encode('utf-8'), home)[0].decode('utf-8') for p in merged.get('skills', {}).get('paths', [])]
-    merged.setdefault('skills', {})['paths'] = sorted(set(existing_paths + paths))
+    merged.setdefault('skills', {})['paths'] = sorted(set(existing_paths + paths) - {TOKEN + '/.claude/skills'})
     if 'ecc-memory-vault' in merged.get('mcp', {}):
         merged['mcp']['ecc-memory-vault']['command'] = ['node', TOKEN + '/.agents/skills/cross-harness-handoff/scripts/memory-mcp.mjs']
     if 'context-mode' in merged.get('mcp', {}):

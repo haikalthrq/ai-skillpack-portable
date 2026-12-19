@@ -6,6 +6,7 @@ import re
 import urllib.parse
 import tempfile
 
+from claude_port import installed_ports
 from common import CONTEXT_MODE_SKILLS, command, isolated_env, link, render, sha, native_catalog, test_temp_root
 from restore import load_snapshot, plan_restore
 
@@ -23,6 +24,8 @@ def verify(repo, home=None, native=False, antigravity=False):
     _, changes, conflicts = plan_restore(repo, home)
     if changes or conflicts:
         report['errors'].append({'restored_drift': [c['path'] for c in changes], 'conflicts': conflicts})
+    # Informational: Claude Code copies from claude_port.py are a supported layout, not drift.
+    report['claude_port_skills_installed'] = len(installed_ports(manifest, repo / 'snapshot/blobs', home))
     for record in manifest['definitions']:
         path = home / record['path']
         if not path.is_file():

@@ -16,7 +16,7 @@ import shutil
 import sys
 import zipfile
 
-from common import CONTEXT_MODE_SKILLS, sha
+from common import CONTEXT_MODE_SKILLS, link, sha
 
 REPO = Path(__file__).resolve().parents[1]
 STRICT_KEYS = ('license', 'compatibility', 'allowed-tools')
@@ -100,7 +100,7 @@ def frontmatter(meta, strict):
                 extra[key] = meta[key]
             else:
                 out.append(key + ': ' + quote(meta[key]))
-    extra['ported-from'] = 'ai-skill-portable'
+    extra['ported-from'] = 'ai-skillpack-portable'
     out.append('metadata:')
     out += ['  ' + key + ': ' + quote(item if isinstance(item, str) else
                                       ', '.join(map(str, item)) if isinstance(item, list) else json.dumps(item))
@@ -149,6 +149,27 @@ def convert(files, strict):
         meta.pop('disable-model-invocation', None)
     out['SKILL.md'] = (frontmatter(meta, strict) + body).encode('utf-8')
     return out
+
+
+def installed_ports(manifest, blobs, home):
+    """Names in ~/.claude/skills that are byte-for-byte the Claude copies this snapshot builds."""
+    root = home / '.claude/skills'
+    if link(home / '.claude') or link(root) or not root.is_dir():
+        return set()
+    present = {p.name for p in root.iterdir() if p.is_dir() and not link(p)}
+    if not present:
+        return set()
+    found = set()
+    for name, files in skill_files(manifest, blobs).items():
+        if name not in present:
+            continue
+        entries = list((root / name).rglob('*'))
+        if any(link(p) for p in entries):
+            continue
+        actual = {p.relative_to(root / name).as_posix(): p.read_bytes() for p in entries if p.is_file()}
+        if actual == convert(files, strict=False):
+            found.add(name)
+    return found
 
 
 def write_tree(directory, files):

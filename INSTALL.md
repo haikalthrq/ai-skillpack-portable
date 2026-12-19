@@ -8,7 +8,7 @@ Identify the OS, architecture, shell, target home, installed runtimes and existi
 
 The snapshot supports Codex, OpenCode and Antigravity App/IDE. Deploy the three skill targets unless the user narrows the request. Current migration restores all targets; `--antigravity` requires its target explicitly and does not disable the others. Install selected applications through their supported installers. Restore also retains Claude/Gemini/Cline variants and global instructions.
 
-Clone `https://github.com/haikalthrq/ai-skill-portable.git` into a persistent directory. For an existing checkout, inspect its remote, branch and local changes before fetching. Fast-forward a clean checkout; preserve local work. Record the commit being installed.
+Clone `https://github.com/haikalthrq/ai-skillpack-portable.git` into a persistent directory. For an existing checkout, inspect its remote, branch and local changes before fetching. Fast-forward a clean checkout; preserve local work. Record the commit being installed.
 
 Read `README.md`, this guide and the entry-point scripts. Check for active configuration writers. Keep credentials and config values out of output, and leave the user's editor, server and sessions running unless stopping them is authorized.
 
@@ -83,6 +83,14 @@ node "$HOME/.local/share/codex-mcp/node_modules/playwright/cli.js" install-deps 
 Adapt quoting and paths to the platform. Request missing administrator access when required. Keep the pinned Playwright version and browser sandbox settings. Browser downloads and OS packages are outside snapshot rollback.
 
 Check for `CONTEXT7_API_KEY` without printing it. Reuse an authorized credential or ask the user to enter it through their local secret mechanism. Keep it out of public issues, Git, logs, process arguments and shell history. The portable profile forwards the environment variable; never place a literal key in that profile.
+
+Set `OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1` in the user environment when OpenCode is started outside `portable.py run`. Without it OpenCode also scans `~/.claude/skills` and randomly loads Claude Code's copies instead of the snapshot's skills. Windows:
+
+```powershell
+[Environment]::SetEnvironmentVariable('OPENCODE_DISABLE_CLAUDE_CODE_SKILLS', '1', 'User')
+```
+
+On POSIX, export it from the shell profile. Restart OpenCode and its background server afterwards.
 
 ## 6. Verify the result
 

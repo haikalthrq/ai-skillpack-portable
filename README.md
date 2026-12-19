@@ -16,7 +16,7 @@ Totals by target: Antigravity receives **54 physical skill directories** (44 cor
 Give this prompt to a coding agent with terminal and network access:
 
 ```text
-Install https://github.com/haikalthrq/ai-skill-portable for Codex, OpenCode
+Install https://github.com/haikalthrq/ai-skillpack-portable for Codex, OpenCode
 and Google Antigravity
 on this machine. Clone the repository, read AGENTS.md and INSTALL.md, and
 complete the installation and verification. Install missing prerequisites,
@@ -77,8 +77,8 @@ Credentials, browser sessions, private projects, transcripts, memory records and
 Install Git, Python 3.11+, Node.js 24.15+ (or Node.js 22+ with bootstrap's isolated portable Node 24.15.0 fallback for Context Mode) and npm. Install Codex and/or Claude Code if you want their integrations, then run:
 
 ```sh
-git clone https://github.com/haikalthrq/ai-skill-portable.git
-cd ai-skill-portable
+git clone https://github.com/haikalthrq/ai-skillpack-portable.git
+cd ai-skillpack-portable
 python3 scripts/portable.py verify
 python3 scripts/portable.py migrate
 python3 scripts/portable.py migrate --apply --antigravity
@@ -108,6 +108,8 @@ python3 scripts/claude_port.py --zip    # also .work/claude/upload/<skill>.zip f
 ```
 
 For Claude Code, put the folders from `.work/claude/skills/` into `~/.claude/skills/`. If a name already exists there, move it aside first: copying onto one of the restore links would write into the original skill it points to. For the Claude app, upload the zips under Settings → Capabilities → Skills, choosing only the skills you use, since many design skills overlap.
+
+`~/.claude/skills` belongs to Claude Code. `restore` and `verify` accept copies that match this snapshot's `claude_port.py` output and leave them alone; `verify` reports how many it found as `claude_port_skills_installed`. After updating the checkout, rebuild and copy the folders again, otherwise the older copies are reported as drift.
 
 The port moves keys Claude does not accept into `metadata`, removes angle brackets from descriptions, rewrites `~/.agents`, `~/.opencode` and `~/.config/opencode` skill paths to `~/.claude/skills`, drops Codex `agents/openai.yaml`, and adds a short Codex/OpenCode → Claude tool map to skills that still name another platform's tools. Upload zips keep only the keys the Claude app accepts; Claude Code copies keep `argument-hint` and `disable-model-invocation`, except `grill-with-docs` and `wayfinder`, which Claude may invoke automatically (`CLAUDE_AUTO_INVOKE` in the script).
 
@@ -141,7 +143,9 @@ python3 scripts/portable.py run
 
 The runner uses `~/.local/share/opencode-portable/data` for this version's database and login, leaving other OpenCode databases untouched. `run --home` selects the executable and data directory; set HOME/XDG variables too when running as a different home.
 
-Ponytail adds its rules and six `/ponytail` commands through the OpenCode 1 adapter. Restart an existing process to load config changes.
+OpenCode must not read `~/.claude/skills`: the Claude copies use the same names, and OpenCode then picks one of the two at random. The snapshot config leaves that path out, and `portable.py run` sets `OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1`, because OpenCode also scans the folder on its own. If you start OpenCode another way (a global install or the desktop app), set that variable in your user environment, then restart OpenCode and its background server.
+
+Ponytail adds its rules and six `/ponytail` commands through the OpenCode 1 adapter. OpenCode 2 does not load skills through that adapter, so the config also lists `~/.local/share/ponytail/skills`. Restart an existing process to load config changes.
 
 ### Install the browser
 
@@ -162,7 +166,7 @@ python3 scripts/codex_verify.py --home "/absolute/target/home"
 
 Use your target's absolute path. The first command checks OpenCode discovery plus Antigravity's physical files, frontmatter and hashes. Antigravity checks also run automatically for snapshots that include it. The second checks the Codex profile, skills and MCP tools. These checks do not test live documentation queries, browser launch, provider login or Antigravity's native scanner and model routing.
 
-Compare the snapshot ID in the [inventory](reports/inventory.json) with each integration report. Reports from earlier snapshots, including model-driven routing evidence, are historical. Right now that applies to `windows-integration.json`, `restored-routing.json` and `review-summary.json`: each names an earlier snapshot and needs a rerun on real machines to refresh. `linux-integration.json`, `secret-scan.json` and `inventory.json` match the current snapshot.
+Compare the snapshot ID in the [inventory](reports/inventory.json) with each integration report. Reports from earlier snapshots, including model-driven routing evidence, are historical. Right now that applies to `linux-integration.json`, `restored-routing.json` and `review-summary.json`: each names an earlier snapshot and needs a rerun on real machines to refresh. `windows-integration.json` and `inventory.json` match the current snapshot.
 
 ECC requires the current Git root as `workspaceRoot` and binds each MCP process to one repository. Context7 uses a remote server in OpenCode and a pinned local runtime in Codex. The DCG runtime requires separate setup. Optional RINGKAS references point to `$HOME/Projects/RINGKAS`, which you must clone separately.
 

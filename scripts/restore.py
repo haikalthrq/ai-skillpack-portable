@@ -9,6 +9,7 @@ import uuid
 import csv
 import shutil
 
+from claude_port import installed_ports
 from common import blocked, contained, context_mode_node_status, dump, link, logical, private_path, render, sha
 from secret_scan import scan_bytes
 
@@ -184,9 +185,16 @@ def plan_restore(repo, home, replace=False):
         from antigravity import ROOT, require_physical_tree
         for name in manifest['antigravity']['skills']:
             require_physical_tree(home, home / ROOT / name)
+    # README tells Claude Code users to put the claude_port.py copies here; they replace these entries.
+    ported = installed_ports(manifest, repo / 'snapshot/blobs', home)
+    def kept(relative):
+        parts = relative.split('/')
+        return parts[:2] == ['.claude', 'skills'] and len(parts) > 2 and parts[2] in ported
     for record in manifest['files']:
         relative = record['path']
         path = contained(home, relative)
+        if kept(relative):
+            continue
         before = state(path)
         payload = render(data[relative], home, relative)
         after = {'kind': 'file', 'sha256': sha(payload)}
@@ -201,6 +209,8 @@ def plan_restore(repo, home, replace=False):
         changes.append({'path': relative, 'before': before, 'after': after, 'payload': payload, 'mode': mode})
     for record in manifest['aliases']:
         relative = record['path']
+        if kept(relative):
+            continue
         path = contained(home, relative)
         target = contained(home, record['target'])
         before = state(path)
