@@ -1,0 +1,109 @@
+{
+  "name": "global-default-triad",
+  "description": "Portable global default TRIAD-Orchestration profile for any repository (Claude Sonnet 5.6 Builder + Codex CLI GPT-6.3 Astra Read-Only Reviewer). Override per project via .runtime/triad*.profile.json or .triad/profile.json.",
+  "builder": {
+    "default_model": "claude-sonnet-5-6[1m]",
+    "mcp_config": null,
+    "strict_mcp": true,
+    "no_chrome": true,
+    "disable_slash_commands": true,
+    "allowed_tools": [
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Bash"
+    ],
+    "disallowed_tools": [
+      "Bash(git commit*)",
+      "Bash(git push*)",
+      "Bash(git checkout*)",
+      "Bash(git switch*)",
+      "Bash(git add*)",
+      "Bash(git stash*)",
+      "Bash(git reset*)",
+      "Bash(gh *)",
+      "Bash(sudo *)",
+      "WebFetch",
+      "WebSearch",
+      "NotebookEdit"
+    ]
+  },
+  "reviewer": {
+    "default_model": "gpt-6.3-astra",
+    "max_images": 6
+  },
+  "effort_signals": {
+    "low": [
+      "\\bcopy\\b",
+      "\\btypo\\b",
+      "\\bcss\\b",
+      "\\bdocs?\\b",
+      "\\btooltip\\b",
+      "\\bicon\\b",
+      "\\bbadge\\b",
+      "\\bwording\\b",
+      "\\bi18n\\b",
+      "\\bdelta review\\b",
+      "\\bmicro[- ]?fix\\b"
+    ],
+    "medium": [
+      "\\brefactor\\b",
+      "\\bmulti[- ]file\\b",
+      "\\bregression\\b",
+      "\\bresponsive\\b",
+      "\\ba11y\\b",
+      "\\baccessibility\\b",
+      "\\bapi\\b",
+      "\\bstate management\\b",
+      "\\bstreaming\\b",
+      "\\bvalidation\\b",
+      "\\btest suite\\b"
+    ],
+    "high": [
+      "\\barchitectural overhaul\\b",
+      "\\barchitecture overhaul\\b",
+      "\\bdatabase migration\\b",
+      "\\bschema migration\\b",
+      "\\bauth(?:entication|orization)? overhaul\\b",
+      "\\bsecurity boundary\\b",
+      "\\bconcurrency\\b",
+      "\\bfull[- ]app redesign\\b",
+      "\\bp0[- ]blocker\\b"
+    ]
+  },
+  "guards": {
+    "forbidden_tracked_globs": [
+      "*.env",
+      ".env",
+      "*/.env",
+      ".env.local",
+      "*/.env.local",
+      ".env.production",
+      "*/.env.production",
+      ".env.production.local",
+      "*/.env.production.local",
+      ".env.development.local",
+      "*/.env.development.local",
+      ".env.staging",
+      "*/.env.staging",
+      "*.key",
+      "*.pem",
+      ".runtime/*",
+      "dist/*",
+      "*/dist/*",
+      "build/*",
+      "*/build/*",
+      "node_modules/*",
+      "*/node_modules/*"
+    ],
+    "protected_paths": [],
+    "watch_hashes": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "package.json",
+      "pyproject.toml"
+    ]
+  }
+}

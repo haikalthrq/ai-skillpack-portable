@@ -18,6 +18,9 @@ CONTEXT_MODE_GIT_COMMIT = '3569aa297b9d09cebb5c5597d2105301771a5017'
 CONTEXT_MODE_NPM_INTEGRITY = 'sha512-yRYf8ME0gXKamwHxOdRZiFvcA1x7dbvqEvx+c3WalYoE7yYTRbPC6Bmw1IhDS15Gh5Ikd0Oy0Y4uB/BGT8l8JQ=='
 FILESYSTEM_CONTEXT_REPO = 'https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering'
 FILESYSTEM_CONTEXT_COMMIT = '9f062cad10b9d2d46c0aa4206b025be6bb5a85b1'
+TRIAD_REPO = 'https://github.com/haikalthrq/TRIAD-Orchestration'
+TRIAD_COMMIT = '051fe585ce0b740c781fca17dcd6a955abb6c2f9'
+TRIAD_SKILL_SHA256 = '152633be6f424eb359dcfd890d85a5253102c094a3b4da06bf674d53af90b51d'
 OPTIMIZATION_SKILLS = ('filesystem-context',)
 PONYTAIL_SKILLS = ('ponytail', 'ponytail-audit', 'ponytail-debt', 'ponytail-gain', 'ponytail-help', 'ponytail-review')
 CONTEXT_MODE_SKILLS = ('ctx-doctor', 'ctx-stats', 'ctx-upgrade')
@@ -49,7 +52,12 @@ SAFE_FILES = ['.config/opencode/AGENTS.md', '.config/opencode/opencode.jsonc',
     '.claude/hooks/ecc-vault-hook.mjs', '.claude/portable.hooks.json',
     '.config/cross-harness-memory/runtime.json',
     '.codex/portable.config.toml', '.local/share/codex-mcp/package.json', '.local/share/codex-mcp/package-lock.json']
-ROLLBACK_ONLY_FILES = {'.gemini/config/mcp_config.json'}
+ROLLBACK_ONLY_FILES = {
+    '.gemini/config/mcp_config.json',
+    '.config/triad/default.profile.json',
+    '.local/bin/triad',
+    '.local/bin/triad.cmd',
+}
 DENIED_NAMES = {'auth.json', '.npmrc', '.pypirc', '.git-credentials', 'credentials.json',
     'credentials', 'cookies.json', 'session.json', 'tokens.json', 'token.json',
     'storage-state.json', 'storage_state.json', 'storagestate.json', 'auth-state.json',

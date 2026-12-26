@@ -62,6 +62,13 @@ python3 scripts/portable.py upgrade-context-opt           # read-only preview + 
 python3 scripts/portable.py upgrade-context-opt --apply   # non-destructive merge + rollback journal
 ```
 
+To also install the pinned `triad-orchestrator` skill (physical copies across Antigravity, Claude Code, Codex, and `.agents/skills`), default global profile (`~/.config/triad/default.profile.json`), cross-platform `triad` CLI shim (`~/.local/bin/triad` / `triad.cmd`), and concise additive `TRIAD orchestration` global rules without touching the 44-core snapshot baseline:
+
+```sh
+python3 scripts/portable.py upgrade-triad                 # read-only preview + conflict check
+python3 scripts/portable.py upgrade-triad --apply         # non-destructive merge + rollback journal
+```
+
 ### Reproducible token-optimization benchmark
 
 ```sh

@@ -60,6 +60,13 @@ python3 scripts/portable.py upgrade-context-opt
 python3 scripts/portable.py upgrade-context-opt --apply
 ```
 
+To add global TRIAD-Orchestration support (physical `triad-orchestrator` skill copies across all four harnesses, `~/.config/triad/default.profile.json`, `~/.local/bin/triad` CLI shim, and concise additive `TRIAD orchestration` global rules) with full rollback protection:
+
+```sh
+python3 scripts/portable.py upgrade-triad
+python3 scripts/portable.py upgrade-triad --apply
+```
+
 Restore deploys all 54 Antigravity skills (44 core + 1 `filesystem-context` + 6 Ponytail + 3 Context Mode helper skills) under `~/.gemini/config/skills/<skill>/SKILL.md` as physical files and directories, with scripts and references, plus `~/.gemini/GEMINI.md`, ECC Memory Vault and selective Context Mode lifecycle hooks (`~/.gemini/config/hooks.json`, `~/.gemini/config/hooks/ecc-vault-hook.mjs`, `~/.gemini/config/hooks/context-mode-hook.mjs`), portable Node 24 / Antigravity MCP launchers (`~/.local/share/context-mode-portable/`), and `~/.gemini/config/portable.mcp_config.json`. Restore also writes `~/.claude/hooks/ecc-vault-hook.mjs`, `~/.claude/portable.hooks.json`, and `~/.claude/skills/filesystem-context` for Claude Code. This rule applies on every OS; Windows Antigravity's scanner does not follow junctions/reparse points. The normal restore journal covers these copies and their rollback. Retired `caveman`, `officecli` and `graphify` content is excluded from the snapshot; existing unrelated user files are not deleted.
 
 ## 5. Set PATH, browser dependencies and credentials
