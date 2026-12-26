@@ -40,6 +40,13 @@ def main():
     upgrade.add_argument('--apply', action='store_true')
     upgrade.add_argument('--replace', action='store_true')
     upgrade.add_argument('--isolated', action='store_true')
+    triad_up = sub.add_parser('upgrade-triad', help='Preview/apply additive TRIAD-Orchestration skill, CLI shim, default profile, and global rules')
+    triad_up.add_argument('--home', type=Path, default=Path.home())
+    triad_up.add_argument('--apply', action='store_true')
+    triad_up.add_argument('--replace', action='store_true')
+    triad_up.add_argument('--triad-root', default=None, help='Optional local TRIAD-Orchestration checkout path')
+    triad_up.add_argument('--no-cli', action='store_true')
+    triad_up.add_argument('--no-rules', action='store_true')
     undo = sub.add_parser('rollback')
     undo.add_argument('transaction')
     undo.add_argument('--home', type=Path, default=Path.home())
@@ -89,6 +96,17 @@ def main():
         elif args.action == 'upgrade-context-opt':
             from context_opt import upgrade_context_opt
             report = upgrade_context_opt(args.repo.resolve(), args.home, apply=args.apply, replace=args.replace, isolated=args.isolated)
+        elif args.action == 'upgrade-triad':
+            from triad_opt import upgrade_triad
+            report = upgrade_triad(
+                args.repo.resolve(),
+                args.home,
+                apply=args.apply,
+                replace=args.replace,
+                triad_root=args.triad_root,
+                with_cli=not args.no_cli,
+                with_rules=not args.no_rules,
+            )
         else:
             report = rollback(args.home, args.transaction, args.apply)
     except (ValueError, OSError) as error:
